@@ -44,7 +44,7 @@ export const PROFILE = {
     'At Electronic Arts I am part of the team modernizing the internal build distribution system, which cut build delivery to EA studios from a couple of hours to under 30 minutes, and I lead a playtesting platform that gives game creators faster feedback. Before EA, I spent more than three years at EPAM building insurance platforms for a major U.S. client.',
   ],
   links: {
-    github: '', // Add your GitHub profile URL to show GitHub links on the site.
+    github: 'https://github.com/mustafsaeed',
     linkedin: 'https://www.linkedin.com/in/mustafsaeed/',
   },
   // Create a free form at https://formspree.io and paste its id (the part after /f/).
