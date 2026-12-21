@@ -3,6 +3,7 @@ import { HttpClient } from '@angular/common/http';
 import { form, FormField, required, email, minLength, submit } from '@angular/forms/signals';
 import { firstValueFrom } from 'rxjs';
 import { PROFILE } from '../content/profile';
+import { usePage } from '../i18n/i18n';
 import { SeoService } from '../shared/seo.service';
 
 interface ContactModel {
@@ -16,46 +17,46 @@ interface ContactModel {
   selector: 'app-contact',
   imports: [FormField],
   template: `
-    <h1>Contact</h1>
-    <p class="lead">Have a role, project or question? Send me a message and I'll get back to you.</p>
+    <h1>{{ t.contact.title }}</h1>
+    <p class="lead">{{ t.contact.lead }}</p>
 
     <div class="contact-layout">
       @switch (status()) {
         @case ('sent') {
-          <div class="notice success" role="status">Thanks, your message was sent. I'll reply soon.</div>
+          <div class="notice success" role="status">{{ t.contact.sent }}</div>
         }
         @default {
           <form class="contact-form" (submit)="send($event)" novalidate>
             <label>
-              Name
+              {{ t.contact.name }}
               <input type="text" autocomplete="name" [formField]="f.name" />
-              @if (f.name().touched() && f.name().invalid()) { <small class="error">Please enter your name.</small> }
+              @if (f.name().touched() && f.name().invalid()) { <small class="error">{{ t.contact.nameError }}</small> }
             </label>
             <label>
-              Email
+              {{ t.contact.email }}
               <input type="email" autocomplete="email" [formField]="f.email" />
-              @if (f.email().touched() && f.email().invalid()) { <small class="error">Please enter a valid email.</small> }
+              @if (f.email().touched() && f.email().invalid()) { <small class="error">{{ t.contact.emailError }}</small> }
             </label>
             <label>
-              Message
+              {{ t.contact.message }}
               <textarea rows="6" [formField]="f.message"></textarea>
-              @if (f.message().touched() && f.message().invalid()) { <small class="error">At least 10 characters, please.</small> }
+              @if (f.message().touched() && f.message().invalid()) { <small class="error">{{ t.contact.messageError }}</small> }
             </label>
             <input class="hp" type="text" tabindex="-1" autocomplete="off" aria-hidden="true" [formField]="f._gotcha" />
             @if (status() === 'error') {
               <div class="notice error" role="alert">
-                Something went wrong. You can email me directly at <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>.
+                {{ t.contact.failed }} <a [href]="'mailto:' + profile.email">{{ profile.email }}</a>.
               </div>
             }
             <button class="btn primary" type="submit" [disabled]="status() === 'sending'">
-              {{ status() === 'sending' ? 'Sending…' : 'Send message' }}
+              {{ status() === 'sending' ? t.contact.sending : t.contact.send }}
             </button>
           </form>
         }
       }
 
       <aside class="card">
-        <h2>Elsewhere</h2>
+        <h2>{{ t.contact.elsewhere }}</h2>
         <ul class="plain">
           <li><a [href]="'mailto:' + profile.email">{{ profile.email }}</a></li>
           <li><a [href]="profile.links.linkedin" target="_blank" rel="noopener">LinkedIn</a></li>
@@ -67,6 +68,8 @@ interface ContactModel {
 })
 export class ContactPage {
   private readonly http = inject(HttpClient);
+  private readonly page = usePage();
+  protected readonly t = this.page.t;
   protected readonly profile = PROFILE;
   protected readonly status = signal<'idle' | 'sending' | 'sent' | 'error'>('idle');
 
@@ -80,7 +83,7 @@ export class ContactPage {
   });
 
   constructor() {
-    inject(SeoService).set({ title: 'Contact', path: '/contact', description: `Get in touch with ${PROFILE.name}.` });
+    inject(SeoService).set({ lang: this.page.lang, title: this.t.contact.title, path: '/contact', description: this.t.contact.seo });
   }
 
   protected async send(event: Event): Promise<void> {

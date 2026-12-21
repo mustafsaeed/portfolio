@@ -1,8 +1,17 @@
 import { DOCUMENT, Injectable, inject } from '@angular/core';
 import { Meta, Title } from '@angular/platform-browser';
 import { PROFILE } from '../content/profile';
+import { content } from '../content/content';
+import { LANGS, LOCALE, Lang, LangService, localePath } from '../i18n/i18n';
 
 export interface SeoOptions {
+  /** Language of the page; defaults to English. */
+  lang?: Lang;
+  /**
+   * Languages this page exists in, for hreflang links and the language switcher.
+   * Defaults to both; a blog post without a translation passes just its own language.
+   */
+  languages?: Lang[];
   title?: string;
   description?: string;
   path: string;
@@ -31,12 +40,23 @@ export class SeoService {
   private readonly title = inject(Title);
   private readonly meta = inject(Meta);
   private readonly doc = inject(DOCUMENT);
+  private readonly langs = inject(LangService);
 
   set(opts: SeoOptions): void {
-    const fullTitle = opts.title ? `${opts.title} · ${PROFILE.name}` : `${PROFILE.name} · ${PROFILE.title}`;
-    const description = opts.description ?? PROFILE.tagline;
-    const url = pageUrl(opts.path);
-    const image = this.absolute(opts.image ?? PROFILE.ogImage);
+    const lang = opts.lang ?? 'en';
+    const profile = content(lang).profile;
+    const languages = opts.languages ?? LANGS;
+    const fullTitle = opts.title ? `${opts.title} · ${PROFILE.name}` : `${PROFILE.name} · ${profile.title}`;
+    const description = opts.description ?? profile.tagline;
+    const url = pageUrl(localePath(lang, opts.path));
+
+    // Tell the header which page this is, so the language switcher can link to its twin.
+    this.langs.lang.set(lang);
+    this.langs.path.set(opts.path);
+    const other = LANGS.find((l) => l !== lang)!;
+    this.langs.alternate.set(languages.includes(other) && !opts.noindex ? localePath(other, opts.path) : null);
+    this.doc.documentElement.lang = LOCALE[lang];
+    const image = this.absolute(opts.image ?? profile.ogImage);
 
     this.title.setTitle(fullTitle);
     this.meta.updateTag({ name: 'description', content: description });
@@ -44,7 +64,11 @@ export class SeoService {
     this.meta.updateTag({ name: 'robots', content: opts.noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large' });
 
     this.meta.updateTag({ property: 'og:site_name', content: PROFILE.name });
-    this.meta.updateTag({ property: 'og:locale', content: 'en_US' });
+    this.meta.updateTag({ property: 'og:locale', content: LOCALE[lang].replace('-', '_') });
+    this.meta.removeTag("property='og:locale:alternate'");
+    for (const l of languages.filter((x) => x !== lang)) {
+      this.meta.addTag({ property: 'og:locale:alternate', content: LOCALE[l].replace('-', '_') });
+    }
     this.meta.updateTag({ property: 'og:title', content: fullTitle });
     this.meta.updateTag({ property: 'og:description', content: description });
     this.meta.updateTag({ property: 'og:type', content: opts.type ?? 'website' });
@@ -68,16 +92,17 @@ export class SeoService {
     }
 
     this.link('canonical', url);
+    this.setAlternates(opts.noindex ? [] : languages, opts.path);
     this.setJsonLd(opts.jsonLd);
   }
 
   /** schema.org Person describing the site owner, reused across pages. */
-  person(): object {
+  person(lang: Lang = 'en'): object {
     return {
       '@type': 'Person',
       '@id': `${PROFILE.siteUrl}/#person`,
       name: PROFILE.name,
-      jobTitle: PROFILE.title,
+      jobTitle: content(lang).profile.title,
       url: PROFILE.siteUrl,
       image: this.absolute('/apple-touch-icon.png'),
       worksFor: PROFILE.employer ? { '@type': 'Organization', name: PROFILE.employer } : undefined,
@@ -98,6 +123,21 @@ export class SeoService {
       this.doc.head.appendChild(el);
     }
     el.href = href;
+  }
+
+  /** <link rel="alternate" hreflang="…"> for each language version, plus x-default (English). */
+  private setAlternates(languages: Lang[], path: string): void {
+    this.doc.head.querySelectorAll('link[rel="alternate"][hreflang]').forEach((el) => el.remove());
+    if (languages.length < 2) return;
+    const add = (hreflang: string, href: string) => {
+      const el = this.doc.createElement('link');
+      el.rel = 'alternate';
+      el.setAttribute('hreflang', hreflang);
+      el.href = href;
+      this.doc.head.appendChild(el);
+    };
+    for (const l of languages) add(l, pageUrl(localePath(l, path)));
+    add('x-default', pageUrl(localePath('en', path)));
   }
 
   private setJsonLd(data: object | object[] | undefined): void {

@@ -1,32 +1,31 @@
 import { Component, inject } from '@angular/core';
-import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
-import { PROFILE, PROJECTS, SHOW_BLOG, SKILLS } from '../content/profile';
-import { POSTS } from '../content/posts.generated';
+import { PROFILE } from '../content/profile';
+import { usePage } from '../i18n/i18n';
 import { SeoService } from '../shared/seo.service';
 import { ProjectCard } from '../shared/project-card';
 
 @Component({
   selector: 'app-home',
-  imports: [RouterLink, DatePipe, ProjectCard],
+  imports: [RouterLink, ProjectCard],
   template: `
     <section class="hero">
-      <p class="eyebrow">{{ profile.title }}</p>
-      <h1>Hi, I'm {{ profile.name }}.</h1>
-      <p class="lead">{{ profile.tagline }}</p>
+      <p class="eyebrow">{{ c.profile.title }}</p>
+      <h1>{{ t.home.hi }} {{ c.profile.name }}.</h1>
+      <p class="lead">{{ c.profile.tagline }}</p>
       <div class="actions">
-        <a class="btn primary" routerLink="/projects">View projects</a>
-        <a class="btn" routerLink="/contact">Get in touch</a>
+        <a class="btn primary" [routerLink]="link('/projects')">{{ t.home.viewProjects }}</a>
+        <a class="btn" [routerLink]="link('/contact')">{{ t.home.getInTouch }}</a>
       </div>
     </section>
 
     <section>
-      <h2>About</h2>
-      @for (p of profile.about; track $index) {
+      <h2>{{ t.home.about }}</h2>
+      @for (p of c.profile.about; track $index) {
         <p>{{ p }}</p>
       }
       <div class="skills">
-        @for (s of skills; track s.group) {
+        @for (s of c.skills; track s.group) {
           <div>
             <h3>{{ s.group }}</h3>
             <ul class="tags">
@@ -39,49 +38,35 @@ import { ProjectCard } from '../shared/project-card';
 
     <section>
       <div class="section-head">
-        <h2>Featured projects</h2>
-        <a routerLink="/projects">All projects →</a>
+        <h2>{{ t.home.featured }}</h2>
+        <a [routerLink]="link('/projects')">{{ t.home.allProjects }}</a>
       </div>
       <div class="grid">
         @for (p of featured; track p.name) { <app-project-card [project]="p" /> }
       </div>
     </section>
-
-    <!-- @if (latest.length) {
-      <section>
-        <div class="section-head">
-          <h2>Latest writing</h2>
-          <a routerLink="/blog">All posts →</a>
-        </div>
-        <ul class="post-list">
-          @for (post of latest; track post.slug) {
-            <li>
-              <a [routerLink]="['/blog', post.slug]">{{ post.title }}</a>
-              <time [attr.datetime]="post.date">{{ post.date | date: 'mediumDate' }}</time>
-            </li>
-          }
-        </ul>
-      </section>
-    } -->
   `,
 })
 export class HomePage {
-  protected readonly profile = PROFILE;
-  protected readonly skills = SKILLS;
-  protected readonly featured = PROJECTS.filter((p) => p.featured);
-  protected readonly latest = SHOW_BLOG ? POSTS.slice(0, 3) : [];
+  private readonly page = usePage();
+  protected readonly t = this.page.t;
+  protected readonly c = this.page.c;
+  protected readonly link = this.page.link;
+  protected readonly featured = this.c.projects.filter((p) => p.featured);
 
   constructor() {
     const seo = inject(SeoService);
     seo.set({
+      lang: this.page.lang,
       path: '/',
       jsonLd: [
-        seo.person(),
+        seo.person(this.page.lang),
         {
           '@type': 'WebSite',
           '@id': `${PROFILE.siteUrl}/#website`,
           name: PROFILE.name,
           url: PROFILE.siteUrl,
+          inLanguage: ['en', 'es'],
           publisher: { '@id': `${PROFILE.siteUrl}/#person` },
         },
       ],

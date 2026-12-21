@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { CERTIFICATIONS, EDUCATION, EXPERIENCE, PROFILE, SKILLS } from '../content/profile';
+import { usePage } from '../i18n/i18n';
 import { SeoService } from '../shared/seo.service';
 
 @Component({
@@ -8,24 +8,24 @@ import { SeoService } from '../shared/seo.service';
     <div class="resume">
       <header class="resume-head">
         <div>
-          <h1>{{ profile.name }}</h1>
-          <p class="lead">{{ profile.title }} · {{ profile.location }}</p>
-          <p class="muted">{{ profile.email }} · {{ profile.siteUrl.replace('https://', '') }}</p>
+          <h1>{{ c.profile.name }}</h1>
+          <p class="lead">{{ c.profile.title }} · {{ c.profile.location }}</p>
+          <p class="muted">{{ c.profile.email }} · {{ c.profile.siteUrl.replace('https://', '') }}</p>
         </div>
         <div class="actions no-print">
-          <a class="btn primary" [href]="profile.resumePdf" download>Download PDF</a>
-          <button class="btn" type="button" (click)="print()">Print</button>
+          <a class="btn primary" [href]="c.profile.resumePdf" download>{{ t.resume.download }}</a>
+          <button class="btn" type="button" (click)="print()">{{ t.resume.print }}</button>
         </div>
       </header>
 
       <section>
-        <h2>Summary</h2>
-        <p>{{ profile.about[0] }}</p>
+        <h2>{{ t.resume.summary }}</h2>
+        <p>{{ c.profile.about[0] }}</p>
       </section>
 
       <section>
-        <h2>Experience</h2>
-        @for (job of experience; track job.company + job.start) {
+        <h2>{{ t.resume.experience }}</h2>
+        @for (job of c.experience; track job.company + job.start) {
           <div class="job">
             <div class="job-head">
               <h3>{{ job.role }} · {{ job.company }}</h3>
@@ -40,9 +40,9 @@ import { SeoService } from '../shared/seo.service';
       </section>
 
       <section>
-        <h2>Skills</h2>
+        <h2>{{ t.resume.skills }}</h2>
         <dl class="skill-table">
-          @for (s of skills; track s.group) {
+          @for (s of c.skills; track s.group) {
             <dt>{{ s.group }}</dt>
             <dd>{{ s.items.join(', ') }}</dd>
           }
@@ -50,17 +50,19 @@ import { SeoService } from '../shared/seo.service';
       </section>
 
       <section>
-        <h2>Education</h2>
-        @for (e of education; track e.degree) {
+        <h2>{{ t.resume.education }}</h2>
+        @for (e of c.education; track e.degree) {
           <p><strong>{{ e.degree }}</strong>, {{ e.school }} ({{ e.year }})</p>
         }
       </section>
 
-      @if (certifications.length) {
+      @if (c.certifications.length) {
         <section>
-          <h2>Certifications</h2>
+          <h2>{{ t.resume.certifications }}</h2>
           <ul>
-            @for (c of certifications; track c.name) { <li>{{ c.name }}@if (c.code) { ({{ c.code }}) }, {{ c.issuer }}, {{ c.issued }}</li> }
+            @for (cert of c.certifications; track cert.name) {
+              <li>{{ cert.name }}@if (cert.code) { ({{ cert.code }}) }, {{ cert.issuer }}, {{ cert.issued }}</li>
+            }
           </ul>
         </section>
       }
@@ -68,14 +70,12 @@ import { SeoService } from '../shared/seo.service';
   `,
 })
 export class ResumePage {
-  protected readonly profile = PROFILE;
-  protected readonly experience = EXPERIENCE;
-  protected readonly skills = SKILLS;
-  protected readonly education = EDUCATION;
-  protected readonly certifications = CERTIFICATIONS;
+  private readonly page = usePage();
+  protected readonly t = this.page.t;
+  protected readonly c = this.page.c;
 
   constructor() {
-    inject(SeoService).set({ title: 'Resume', path: '/resume', description: `Resume of ${PROFILE.name}, ${PROFILE.title}.` });
+    inject(SeoService).set({ lang: this.page.lang, title: this.t.resume.title, path: '/resume', description: this.t.resume.seo });
   }
 
   protected print(): void {

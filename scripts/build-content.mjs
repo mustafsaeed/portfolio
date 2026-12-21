@@ -1,7 +1,7 @@
 // Converts content/blog/*.md (with YAML front matter) into a typed TS module
 // that the Angular app imports, and writes public/sitemap.xml.
 // Runs automatically before `npm start`, `npm run build` and `npm test`.
-import { readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, basename } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import matter from 'gray-matter';
@@ -26,14 +26,18 @@ const marked = new Marked(
   }),
 );
 
-const posts = readdirSync(blogDir)
-  .filter((f) => f.endsWith('.md'))
-  .map((file) => {
-    const { data, content } = matter(readFileSync(join(blogDir, file), 'utf8'));
+// English posts live in content/blog/, Spanish translations in content/blog/es/ with the same file name.
+const readPosts = (dir, lang) =>
+  existsSync(dir) ? readdirSync(dir).filter((f) => f.endsWith('.md')).map((file) => ({ dir, file, lang })) : [];
+
+const posts = [...readPosts(blogDir, 'en'), ...readPosts(join(blogDir, 'es'), 'es')]
+  .map(({ dir, file, lang }) => {
+    const { data, content } = matter(readFileSync(join(dir, file), 'utf8'));
     if (!data.title || !data.date) throw new Error(`${file}: front matter needs "title" and "date"`);
     const words = content.split(/\s+/).filter(Boolean).length;
     return {
       slug: data.slug ?? basename(file, '.md'),
+      lang,
       title: String(data.title),
       date: new Date(data.date).toISOString().slice(0, 10),
       summary: String(data.summary ?? ''),
@@ -56,21 +60,36 @@ export const POSTS: Post[] = ${JSON.stringify(posts, null, 2)};
 `,
 );
 
-// Sitemap: posts carry their date as <lastmod> so search engines know what changed.
-const latest = posts[0]?.date;
-const routes = [
-  { path: '' },
-  { path: 'projects' },
-  { path: 'resume' },
-  { path: 'certifications' },
-  { path: 'contact' },
-  ...(showBlog ? [{ path: 'blog', lastmod: latest }, ...posts.map((p) => ({ path: `blog/${p.slug}`, lastmod: p.date }))] : []),
-];
+// Sitemap: every page in English and Spanish, each listing its other-language version
+// (hreflang), and posts carry their date as <lastmod> so search engines know what changed.
+const enPosts = posts.filter((p) => p.lang === 'en');
+const esPosts = posts.filter((p) => p.lang === 'es');
+const latest = enPosts[0]?.date;
+const url = (lang, path) => `${siteUrl}${lang === 'es' ? '/es' : ''}/${path}${path ? '/' : ''}`;
+const entries = [];
+for (const path of ['', 'projects', 'resume', 'certifications', 'work-with-me', 'contact', ...(showBlog ? ['blog'] : [])]) {
+  const lastmod = path === 'blog' ? latest : undefined;
+  entries.push({ lang: 'en', path, lastmod, alt: ['en', 'es'] }, { lang: 'es', path, lastmod, alt: ['en', 'es'] });
+}
+if (showBlog) {
+  for (const p of enPosts) {
+    const es = esPosts.find((e) => e.slug === p.slug);
+    entries.push({ lang: 'en', path: `blog/${p.slug}`, lastmod: p.date, alt: es ? ['en', 'es'] : [] });
+    if (es) entries.push({ lang: 'es', path: `blog/${p.slug}`, lastmod: es.date, alt: ['en', 'es'] });
+  }
+}
+const sitemapEntry = (e) => {
+  const links = e.alt
+    .map((l) => `\n    <xhtml:link rel="alternate" hreflang="${l}" href="${url(l, e.path)}"/>`)
+    .join('');
+  const xDefault = e.alt.length ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${url('en', e.path)}"/>` : '';
+  return `  <url>\n    <loc>${url(e.lang, e.path)}</loc>${e.lastmod ? `\n    <lastmod>${e.lastmod}</lastmod>` : ''}${links}${xDefault}\n  </url>`;
+};
 writeFileSync(
   join(root, 'public/sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url><loc>${siteUrl}/${r.path}${r.path ? '/' : ''}</loc>${r.lastmod ? `<lastmod>${r.lastmod}</lastmod>` : ''}</url>`).join('\n')}
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
+${entries.map(sitemapEntry).join('\n')}
 </urlset>
 `,
 );
@@ -78,7 +97,7 @@ ${routes.map((r) => `  <url><loc>${siteUrl}/${r.path}${r.path ? '/' : ''}</loc>$
 // RSS feed, so readers and aggregators can follow the blog.
 const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const rfc822 = (d) => new Date(`${d}T09:00:00Z`).toUTCString();
-const feedPosts = showBlog ? posts : [];
+const feedPosts = showBlog ? enPosts : [];
 writeFileSync(
   join(root, 'public/rss.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>

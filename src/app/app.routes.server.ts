@@ -9,7 +9,12 @@ export const serverRoutes: ServerRoute[] = [
         {
           path: 'blog/:slug',
           renderMode: RenderMode.Prerender as const,
-          getPrerenderParams: async () => POSTS.map((p) => ({ slug: p.slug })),
+          getPrerenderParams: async () => POSTS.filter((p) => p.lang === 'en').map((p) => ({ slug: p.slug })),
+        },
+        {
+          path: 'es/blog/:slug',
+          renderMode: RenderMode.Prerender as const,
+          getPrerenderParams: async () => POSTS.filter((p) => p.lang === 'es').map((p) => ({ slug: p.slug })),
         },
       ]
     : []),

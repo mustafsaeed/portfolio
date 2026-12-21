@@ -1,25 +1,27 @@
 import { Component, inject } from '@angular/core';
-import { PROJECTS } from '../content/profile';
+import { RouterLink } from '@angular/router';
+import { usePage } from '../i18n/i18n';
 import { SeoService } from '../shared/seo.service';
 
 @Component({
   selector: 'app-projects',
+  imports: [RouterLink],
   template: `
     <header class="page-hero">
-      <p class="eyebrow">Selected work</p>
-      <h1>Projects</h1>
-      <p class="lead">Things I have designed, built and shipped. Most of my work is internal, so these are written as short case studies rather than code links.</p>
+      <p class="eyebrow">{{ t.projects.eyebrow }}</p>
+      <h1>{{ t.projects.title }}</h1>
+      <p class="lead">{{ t.projects.lead }}</p>
     </header>
 
     <ol class="case-list">
-      @for (p of projects; track p.name; let i = $index) {
+      @for (p of c.projects; track p.name; let i = $index) {
         <li class="case">
           <aside class="case-meta">
             <span class="case-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
             <dl>
-              @if (p.company) { <div><dt>Company</dt><dd>{{ p.company }}</dd></div> }
-              @if (p.period) { <div><dt>Period</dt><dd>{{ p.period }}</dd></div> }
-              @if (p.role) { <div><dt>Role</dt><dd>{{ p.role }}</dd></div> }
+              @if (p.company) { <div><dt>{{ t.projects.company }}</dt><dd>{{ p.company }}</dd></div> }
+              @if (p.period) { <div><dt>{{ t.projects.period }}</dt><dd>{{ p.period }}</dd></div> }
+              @if (p.role) { <div><dt>{{ t.projects.role }}</dt><dd>{{ p.role }}</dd></div> }
             </dl>
           </aside>
 
@@ -34,12 +36,13 @@ import { SeoService } from '../shared/seo.service';
             }
             <p class="case-desc">{{ p.description }}</p>
             <ul class="tags">
-              @for (t of p.tech; track t) { <li>{{ t }}</li> }
+              @for (tag of p.tech; track tag) { <li>{{ tag }}</li> }
             </ul>
-            @if (p.repoUrl || p.liveUrl) {
+            @if (p.writeUp || p.repoUrl || p.liveUrl) {
               <div class="card-links">
-                @if (p.repoUrl) { <a [href]="p.repoUrl" target="_blank" rel="noopener">Code ↗</a> }
-                @if (p.liveUrl) { <a [href]="p.liveUrl" target="_blank" rel="noopener">Live ↗</a> }
+                @if (p.writeUp) { <a [routerLink]="link(p.writeUp)">{{ t.projects.readWriteUp }}</a> }
+                @if (p.repoUrl) { <a [href]="p.repoUrl" target="_blank" rel="noopener">{{ t.projects.code }}</a> }
+                @if (p.liveUrl) { <a [href]="p.liveUrl" target="_blank" rel="noopener">{{ t.projects.live }}</a> }
               </div>
             }
           </div>
@@ -49,8 +52,12 @@ import { SeoService } from '../shared/seo.service';
   `,
 })
 export class ProjectsPage {
-  protected readonly projects = PROJECTS;
+  private readonly page = usePage();
+  protected readonly t = this.page.t;
+  protected readonly c = this.page.c;
+  protected readonly link = this.page.link;
+
   constructor() {
-    inject(SeoService).set({ title: 'Projects', path: '/projects', description: 'Projects by Mustafa Saeed: internal build distribution and playtesting platforms, insurance systems, and more.' });
+    inject(SeoService).set({ lang: this.page.lang, title: this.t.projects.title, path: '/projects', description: this.t.projects.seo });
   }
 }

@@ -18,6 +18,22 @@ describe('App', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.brand')?.textContent).toContain(PROFILE.name);
     const links = [...el.querySelectorAll('.nav li a')].map((a) => a.textContent?.trim());
-    expect(links).toEqual(['Home', 'Projects', ...(SHOW_BLOG ? ['Blog'] : []), 'Resume', 'Certifications', 'Contact']);
+    expect(links).toEqual(['Home', 'Projects', ...(SHOW_BLOG ? ['Blog'] : []), 'Resume', 'Certifications', 'Contact', 'Work with me']);
+  });
+
+  it('opens and closes the mobile menu', async () => {
+    const fixture = TestBed.createComponent(App);
+    await fixture.whenStable();
+    const el = fixture.nativeElement as HTMLElement;
+    const button = el.querySelector<HTMLButtonElement>('.menu-btn')!;
+    const menu = el.querySelector('#site-menu')!;
+    expect(button.getAttribute('aria-expanded')).toBe('false');
+    button.click();
+    fixture.detectChanges();
+    expect(button.getAttribute('aria-expanded')).toBe('true');
+    expect(menu.classList).toContain('open');
+    button.click();
+    fixture.detectChanges();
+    expect(menu.classList).not.toContain('open');
   });
 });

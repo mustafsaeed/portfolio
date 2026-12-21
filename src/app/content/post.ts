@@ -1,5 +1,6 @@
 export interface Post {
   slug: string;
+  lang: 'en' | 'es';
   title: string;
   date: string;
   summary: string;

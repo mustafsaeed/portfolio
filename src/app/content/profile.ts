@@ -19,6 +19,8 @@ export interface Project {
   role?: string;
   /** One headline result, shown as a callout. */
   highlight?: { value: string; label: string };
+  /** Site path of a blog post about this project, e.g. '/blog/my-post'. */
+  writeUp?: string;
 }
 
 export interface Job {
@@ -100,6 +102,19 @@ export const PROJECTS: Project[] = [
     period: '2025 – present',
     role: 'Senior Software Engineer',
     highlight: { value: 'Faster feedback', label: 'and more playtests for game creators' },
+  },
+  {
+    name: 'Homelab platform',
+    summary: 'A self-hosted lab with a dedicated firewall, a Proxmox host, a k3s cluster and a cloud VPN relay, all managed as code.',
+    description:
+      'I designed and built it to learn the infrastructure layers under my day-to-day work. Terraform creates the VMs, DNS records and cloud resources, Ansible configures them, ArgoCD deploys to Kubernetes and Vault holds the secrets. Internal services get trusted HTTPS from my own certificate authority, and a React + Node.js dashboard shows the health of every service.',
+    tech: ['Terraform', 'Ansible', 'Kubernetes (k3s)', 'Proxmox', 'OPNsense', 'WireGuard', 'Vault', 'ArgoCD', 'React', 'Node.js'],
+    featured: true,
+    company: 'Personal project',
+    period: '2026 – present',
+    role: 'Designer and builder',
+    highlight: { value: '0 open ports', label: 'at home: remote access goes through a cloud VPN relay' },
+    writeUp: '/blog/homelab-architecture',
   },
   {
     name: 'Insurance claims and estimation platform',
@@ -211,6 +226,52 @@ export const EXPERIENCE: Job[] = [
       'Developed mobile applications for Android, iOS and Windows Phone',
       'Developed RESTful APIs to serve and process mobile app data',
     ],
+  },
+];
+
+export interface Service {
+  /** Stable id, also used to match the Spanish translation. */
+  id: string;
+  name: string;
+  summary: string;
+  includes: string[];
+  goodFor: string;
+  tech: string[];
+}
+
+// Freelance services shown on the "Work with me" page.
+export const SERVICES: Service[] = [
+  {
+    id: 'backends',
+    name: '.NET & Azure backends',
+    summary: 'APIs, background services and cloud applications built on .NET and Azure, designed to be reliable, observable and easy to change.',
+    includes: ['API and data model design', 'Authentication and authorization', 'SQL Server and Azure storage', 'CI/CD pipelines and deployment to Azure'],
+    goodFor: 'Startups that need a solid backend, and teams that need extra senior capacity.',
+    tech: ['.NET', 'ASP.NET Core', 'SQL Server', 'Azure'],
+  },
+  {
+    id: 'modernization',
+    name: 'Legacy .NET modernization',
+    summary: 'Moving .NET Framework applications to modern .NET and the cloud, step by step, without stopping the business.',
+    includes: ['Assessment and migration plan', 'Incremental migration with tests', 'Containerization', 'Hosting on Azure or AWS'],
+    goodFor: 'Companies running business-critical apps on an old .NET stack.',
+    tech: ['.NET Framework', '.NET', 'Docker', 'Azure', 'AWS'],
+  },
+  {
+    id: 'review',
+    name: 'Code & architecture review',
+    summary: 'An independent senior review of your codebase or system design, with a written report and prioritized recommendations.',
+    includes: ['Architecture and code quality', 'Performance and scalability', 'Security basics', 'Cloud setup and cost'],
+    goodFor: 'Teams before a big launch, a funding round or a rewrite decision.',
+    tech: ['.NET', 'Angular', 'Azure', 'AWS'],
+  },
+  {
+    id: 'angular',
+    name: 'Angular frontends',
+    summary: 'New Angular applications, or existing ones made faster, easier to maintain and up to date with recent Angular versions.',
+    includes: ['Component and state architecture', 'Upgrades and migration to signals', 'Server-side rendering and SEO', 'Accessibility and performance'],
+    goodFor: 'Products with an Angular app that has grown hard to change.',
+    tech: ['Angular', 'TypeScript', 'RxJS', 'Signals'],
   },
 ];
 
