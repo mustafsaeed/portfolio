@@ -186,6 +186,20 @@ export const SERVICES_ES: Record<string, Partial<Service>> = {
     includes: ['Arquitectura de componentes y de estado', 'Actualizaciones y migración a signals', 'Renderizado en servidor y SEO', 'Accesibilidad y rendimiento'],
     goodFor: 'Productos con una aplicación Angular que se ha vuelto difícil de cambiar.',
   },
+  ai: {
+    name: 'Funcionalidades de IA y automatización',
+    summary:
+      'Añade IA práctica a los sistemas que ya tienes y automatiza el trabajo repetitivo con flujos de trabajo con IA. Con evaluación, control de costes y privacidad de datos, para que funcione en producción y no solo en una demo.',
+    includes: [
+      'Automatización de flujos: clasificar tickets y correos, enrutar solicitudes, generar informes',
+      'Extracción de datos de documentos, facturas y formularios',
+      'Búsqueda y respuestas sobre tus documentos internos',
+      'Asistentes de IA conectados a tus aplicaciones y herramientas',
+      'Evaluación, control de costes y privacidad de datos',
+    ],
+    goodFor: 'Equipos que quieren probar la IA en un problema real, o dejar de hacer el mismo trabajo manual cada semana, sin rehacer su stack.',
+    tech: ['.NET', 'Azure', 'APIs de LLM', 'RAG', 'Automatización'],
+  },
 };
 
 const MONTHS_ES: Record<string, string> = {

@@ -95,7 +95,8 @@ const en = {
   work: {
     eyebrow: 'Freelance',
     title: 'Work with me',
-    lead: 'I help companies build and modernize .NET, Azure and Angular systems. Remote-first, based in Madrid.',
+    lead: 'I help companies build and modernize .NET, Azure and Angular systems, and add practical AI and automation to them. Remote-first, based in Madrid.',
+    newLabel: 'New',
     available: 'Available for new projects',
     includes: 'What it includes',
     goodFor: 'Good for',
@@ -114,7 +115,7 @@ const en = {
     ctaTitle: 'Have a project in mind?',
     ctaText: 'Tell me what you are building and where you need help. I reply to every message.',
     cta: 'Tell me about your project',
-    seo: 'Hire Mustafa Saeed for .NET and Azure backends, legacy .NET modernization, code and architecture reviews, and Angular frontends.',
+    seo: 'Hire Mustafa Saeed for .NET and Azure backends, legacy .NET modernization, code and architecture reviews, Angular frontends, and AI features and automation.',
   },
   notFound: {
     title: 'Page not found',
@@ -219,7 +220,8 @@ const es: UiText = {
   work: {
     eyebrow: 'Freelance',
     title: 'Trabaja conmigo',
-    lead: 'Ayudo a empresas a construir y modernizar sistemas con .NET, Azure y Angular. En remoto, con base en Madrid.',
+    lead: 'Ayudo a empresas a construir y modernizar sistemas con .NET, Azure y Angular, y a añadirles IA práctica y automatización. En remoto, con base en Madrid.',
+    newLabel: 'Nuevo',
     available: 'Disponible para nuevos proyectos',
     includes: 'Qué incluye',
     goodFor: 'Ideal para',
@@ -238,7 +240,7 @@ const es: UiText = {
     ctaTitle: '¿Tienes un proyecto en mente?',
     ctaText: 'Cuéntame qué estás construyendo y en qué necesitas ayuda. Respondo a todos los mensajes.',
     cta: 'Cuéntame tu proyecto',
-    seo: 'Contrata a Mustafa Saeed para backends con .NET y Azure, modernización de .NET heredado, revisiones de código y arquitectura, y frontends con Angular.',
+    seo: 'Contrata a Mustafa Saeed para backends con .NET y Azure, modernización de .NET heredado, revisiones de código y arquitectura, frontends con Angular, y funcionalidades de IA y automatización.',
   },
   notFound: {
     title: 'Página no encontrada',

@@ -237,6 +237,8 @@ export interface Service {
   includes: string[];
   goodFor: string;
   tech: string[];
+  /** Shows a "New" label on the card. */
+  isNew?: boolean;
 }
 
 // Freelance services shown on the "Work with me" page.
@@ -272,6 +274,22 @@ export const SERVICES: Service[] = [
     includes: ['Component and state architecture', 'Upgrades and migration to signals', 'Server-side rendering and SEO', 'Accessibility and performance'],
     goodFor: 'Products with an Angular app that has grown hard to change.',
     tech: ['Angular', 'TypeScript', 'RxJS', 'Signals'],
+  },
+  {
+    id: 'ai',
+    name: 'AI features and automation',
+    summary:
+      'Add practical AI to the systems you already have, and automate repetitive work with AI-powered workflows. Built with proper evaluation, cost control and data privacy, so it works in production, not just in a demo.',
+    includes: [
+      'Workflow automation: triaging tickets and emails, routing requests, generating reports',
+      'Extracting data from documents, invoices and forms',
+      'Search and Q&A over your internal documents',
+      'AI assistants connected to your existing apps and tools',
+      'Evaluation, cost control and data privacy',
+    ],
+    goodFor: 'Teams that want to try AI on a real problem, or stop doing the same manual work every week, without rebuilding their stack.',
+    tech: ['.NET', 'Azure', 'LLM APIs', 'RAG', 'Automation'],
+    isNew: true,
   },
 ];
 

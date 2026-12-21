@@ -20,9 +20,10 @@ import { localePath } from '../i18n/i18n';
     </header>
 
     <section class="services">
-      @for (s of c.services; track s.id; let i = $index) {
-        <article class="service">
-          <span class="service-index">{{ (i + 1).toString().padStart(2, '0') }}</span>
+      @for (s of c.services; track s.id; let i = $index, last = $last) {
+        <!-- A lone last card spans the full width so the grid has no gap. -->
+        <article class="service" [class.service-wide]="last && c.services.length % 2 === 1">
+          <span class="service-index">{{ (i + 1).toString().padStart(2, '0') }}@if (s.isNew) { <span class="badge-new">{{ t.work.newLabel }}</span> }</span>
           <h2>{{ s.name }}</h2>
           <p class="service-summary">{{ s.summary }}</p>
           <h3>{{ t.work.includes }}</h3>
