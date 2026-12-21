@@ -40,6 +40,7 @@ const posts = readdirSync(blogDir)
       tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
       draft: Boolean(data.draft),
       readingMinutes: Math.max(1, Math.round(words / 220)),
+      ...(data.image ? { image: String(data.image) } : {}),
       html: marked.parse(content),
     };
   })
@@ -55,13 +56,53 @@ export const POSTS: Post[] = ${JSON.stringify(posts, null, 2)};
 `,
 );
 
-const routes = ['', 'projects', 'resume', 'contact', ...(showBlog ? ['blog', ...posts.map((p) => `blog/${p.slug}`)] : [])];
+// Sitemap: posts carry their date as <lastmod> so search engines know what changed.
+const latest = posts[0]?.date;
+const routes = [
+  { path: '' },
+  { path: 'projects' },
+  { path: 'resume' },
+  { path: 'certifications' },
+  { path: 'contact' },
+  ...(showBlog ? [{ path: 'blog', lastmod: latest }, ...posts.map((p) => ({ path: `blog/${p.slug}`, lastmod: p.date }))] : []),
+];
 writeFileSync(
   join(root, 'public/sitemap.xml'),
   `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-${routes.map((r) => `  <url><loc>${siteUrl}/${r}</loc></url>`).join('\n')}
+${routes.map((r) => `  <url><loc>${siteUrl}/${r.path}${r.path ? '/' : ''}</loc>${r.lastmod ? `<lastmod>${r.lastmod}</lastmod>` : ''}</url>`).join('\n')}
 </urlset>
+`,
+);
+
+// RSS feed, so readers and aggregators can follow the blog.
+const xml = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+const rfc822 = (d) => new Date(`${d}T09:00:00Z`).toUTCString();
+const feedPosts = showBlog ? posts : [];
+writeFileSync(
+  join(root, 'public/rss.xml'),
+  `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Mustafa Saeed · Blog</title>
+    <link>${siteUrl}/blog/</link>
+    <atom:link href="${siteUrl}/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Articles on software engineering, infrastructure, .NET and Angular.</description>
+    <language>en</language>
+${latest && showBlog ? `    <lastBuildDate>${rfc822(latest)}</lastBuildDate>\n` : ''}${feedPosts
+    .map(
+      (p) => `    <item>
+      <title>${xml(p.title)}</title>
+      <link>${siteUrl}/blog/${p.slug}/</link>
+      <guid isPermaLink="true">${siteUrl}/blog/${p.slug}/</guid>
+      <pubDate>${rfc822(p.date)}</pubDate>
+      <description>${xml(p.summary)}</description>
+${p.tags.map((t) => `      <category>${xml(t)}</category>`).join('\n')}
+    </item>`,
+    )
+    .join('\n')}
+  </channel>
+</rss>
 `,
 );
 

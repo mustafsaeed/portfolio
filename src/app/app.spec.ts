@@ -18,6 +18,6 @@ describe('App', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.brand')?.textContent).toContain(PROFILE.name);
     const links = [...el.querySelectorAll('.nav li a')].map((a) => a.textContent?.trim());
-    expect(links).toEqual(['Home', 'Projects', ...(SHOW_BLOG ? ['Blog'] : []), 'Resume', 'Contact']);
+    expect(links).toEqual(['Home', 'Projects', ...(SHOW_BLOG ? ['Blog'] : []), 'Resume', 'Certifications', 'Contact']);
   });
 });

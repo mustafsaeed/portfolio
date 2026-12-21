@@ -2,7 +2,8 @@ import { Component, computed, effect, inject, input } from '@angular/core';
 import { DatePipe } from '@angular/common';
 import { RouterLink } from '@angular/router';
 import { POSTS } from '../content/posts.generated';
-import { SeoService } from '../shared/seo.service';
+import { SeoService, pageUrl } from '../shared/seo.service';
+import { PROFILE } from '../content/profile';
 import { NotFoundPage } from './not-found';
 
 @Component({
@@ -35,7 +36,29 @@ export class BlogPostPage {
     const seo = inject(SeoService);
     effect(() => {
       const p = this.post();
-      if (p) seo.set({ title: p.title, description: p.summary, path: `/blog/${p.slug}`, type: 'article' });
+      if (!p) return;
+      const url = pageUrl(`/blog/${p.slug}`);
+      seo.set({
+        title: p.title,
+        description: p.summary,
+        path: `/blog/${p.slug}`,
+        type: 'article',
+        image: p.image,
+        publishedTime: p.date,
+        jsonLd: {
+          '@type': 'BlogPosting',
+          headline: p.title,
+          description: p.summary,
+          datePublished: p.date,
+          dateModified: p.date,
+          url,
+          mainEntityOfPage: url,
+          image: `${PROFILE.siteUrl}${p.image ?? PROFILE.ogImage}`,
+          keywords: p.tags.join(', '),
+          author: { '@type': 'Person', name: PROFILE.name, url: PROFILE.siteUrl },
+          publisher: { '@type': 'Person', name: PROFILE.name, url: PROFILE.siteUrl },
+        },
+      });
     });
   }
 }

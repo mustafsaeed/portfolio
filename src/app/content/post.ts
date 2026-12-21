@@ -6,5 +6,7 @@ export interface Post {
   tags: string[];
   draft: boolean;
   readingMinutes: number;
+  /** Optional social sharing image (1200×630), from the post's front matter. */
+  image?: string;
   html: string;
 }

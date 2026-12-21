@@ -11,6 +11,14 @@ export interface Project {
   repoUrl?: string;
   liveUrl?: string;
   featured?: boolean;
+  /** Company or context the project was built in. */
+  company?: string;
+  /** e.g. '2025 – present'. */
+  period?: string;
+  /** Your role on the project. */
+  role?: string;
+  /** One headline result, shown as a callout. */
+  highlight?: { value: string; label: string };
 }
 
 export interface Job {
@@ -30,13 +38,16 @@ export interface Education {
 }
 
 // Set to true to show the Blog page, its nav item and "Latest writing" on Home.
-export const SHOW_BLOG = false;
+export const SHOW_BLOG = true;
 
 export const PROFILE = {
   name: 'Mustafa Saeed',
   title: 'Senior Software Engineer',
   tagline: 'Senior software engineer at Electronic Arts, building internal platforms that help game studios deliver and test their games faster.',
   location: 'Madrid, Spain',
+  city: 'Madrid',
+  country: 'ES',
+  employer: 'Electronic Arts',
   siteUrl: 'https://m-saeed.dev',
   email: 'contact@m-saeed.dev',
   about: [
@@ -50,6 +61,11 @@ export const PROFILE = {
   // Create a free form at https://formspree.io and paste its id (the part after /f/).
   formspreeId: 'mzegjpje',
   resumePdf: '/resume.pdf',
+  // Default image shown when a page is shared on LinkedIn, X, Slack, etc. (1200×630).
+  ogImage: '/og-image.png',
+  // Cloudflare Web Analytics site token (Cloudflare dashboard → Web Analytics → your site).
+  // Leave empty to turn analytics off.
+  cloudflareAnalyticsToken: '71686a31ee5e49f98548125a04488bc8',
 };
 
 export const SKILLS: { group: string; items: string[] }[] = [
@@ -68,6 +84,10 @@ export const PROJECTS: Project[] = [
       'Part of the team modernizing EA’s internal build distribution. I design and build backend services, work with studio teams to roll the new system out with minimal disruption, and improve its reliability, monitoring and scale so studios in several locations receive large builds consistently.',
     tech: ['.NET', 'SQL Server', 'Azure', 'AWS', 'CI/CD'],
     featured: true,
+    company: 'Electronic Arts',
+    period: '2025 – present',
+    role: 'Senior Software Engineer',
+    highlight: { value: '< 30 min', label: 'build delivery to studios, down from a couple of hours' },
   },
   {
     name: 'Playtesting platform',
@@ -76,6 +96,10 @@ export const PROJECTS: Project[] = [
       'I lead its development: defining the technical architecture and roadmap, working with game creators, producers and UX researchers to turn their needs into features, and building tools to schedule playtests, recruit players and collect their feedback in one place.',
     tech: ['.NET', 'SQL Server', 'Azure', 'AWS'],
     featured: true,
+    company: 'Electronic Arts',
+    period: '2025 – present',
+    role: 'Senior Software Engineer',
+    highlight: { value: 'Faster feedback', label: 'and more playtests for game creators' },
   },
   {
     name: 'Insurance claims and estimation platform',
@@ -83,6 +107,9 @@ export const PROJECTS: Project[] = [
     description:
       'Built features across frontend and backend that improved accuracy and collaboration between insurers, adjusters and contractors, and worked on a core calculation engine for precise property-insured sum calculations.',
     tech: ['.NET', 'Angular', 'TypeScript'],
+    company: 'EPAM Systems',
+    period: '2022 – 2025',
+    role: '.NET Software Engineer, then Senior',
   },
 ];
 
@@ -191,4 +218,31 @@ export const EDUCATION: Education[] = [
   { degree: 'B.A. Business Administration', school: 'Cairo University, Egypt', year: '2013 – 2017' },
 ];
 
-export const CERTIFICATIONS: string[] = ['Microsoft Certified: Azure Developer Associate (May 2023)'];
+export interface Certification {
+  name: string;
+  issuer: string;
+  /** Month and year it was earned, e.g. 'May 2023'. */
+  issued: string;
+  /** ISO date (YYYY-MM) used for sorting and structured data. */
+  issuedIso: string;
+  /** Exam code, if any. */
+  code?: string;
+  /** Public link where anyone can verify it (e.g. a Microsoft Learn or Credly share link). */
+  credentialUrl?: string;
+  description?: string;
+  skills?: string[];
+}
+
+// Add a new object here for every certification you earn; the newest is shown first.
+export const CERTIFICATIONS: Certification[] = [
+  {
+    name: 'Microsoft Certified: Azure Developer Associate',
+    issuer: 'Microsoft',
+    issued: 'May 2023',
+    issuedIso: '2023-05',
+    code: 'AZ-204',
+    credentialUrl: 'https://learn.microsoft.com/en-us/users/mustafasaeed-9297/credentials/e37886ce52217158',
+    description: 'Designing, building, testing and maintaining cloud applications and services on Microsoft Azure.',
+    skills: ['Azure compute', 'Azure Storage', 'Security', 'Monitoring', 'API Management', 'Event-based solutions'],
+  },
+];

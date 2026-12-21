@@ -1,4 +1,4 @@
-import { Component, inject } from '@angular/core';
+import { Component, DOCUMENT, afterNextRender, inject } from '@angular/core';
 import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
 import { PROFILE, SHOW_BLOG } from './content/profile';
 import { ThemeService } from './shared/theme.service';
@@ -42,6 +42,22 @@ import { ThemeService } from './shared/theme.service';
 })
 export class App {
   protected readonly theme = inject(ThemeService);
+  private readonly doc = inject(DOCUMENT);
+
+  constructor() {
+    // Cloudflare Web Analytics: cookie-free visitor stats. Runs only in the browser
+    // (never during prerendering) and only when a site token is configured.
+    afterNextRender(() => {
+      const token = PROFILE.cloudflareAnalyticsToken;
+      if (!token || this.doc.querySelector('script[data-cf-beacon]')) return;
+      const s = this.doc.createElement('script');
+      s.type = 'module';
+      s.src = 'https://static.cloudflareinsights.com/beacon.min.js';
+      s.setAttribute('data-cf-beacon', JSON.stringify({ token, spa: true }));
+      this.doc.body.appendChild(s);
+    });
+  }
+
   protected readonly profile = PROFILE;
   protected readonly year = new Date().getFullYear();
   protected readonly nav = [
@@ -49,6 +65,7 @@ export class App {
     { path: '/projects', label: 'Projects' },
     ...(SHOW_BLOG ? [{ path: '/blog', label: 'Blog' }] : []),
     { path: '/resume', label: 'Resume' },
+    { path: '/certifications', label: 'Certifications' },
     { path: '/contact', label: 'Contact' },
   ];
 }

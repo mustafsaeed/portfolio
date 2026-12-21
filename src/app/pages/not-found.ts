@@ -1,5 +1,6 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
+import { SeoService } from '../shared/seo.service';
 
 @Component({
   selector: 'app-not-found',
@@ -13,4 +14,8 @@ import { RouterLink } from '@angular/router';
     </section>
   `,
 })
-export class NotFoundPage {}
+export class NotFoundPage {
+  constructor() {
+    inject(SeoService).set({ title: 'Page not found', path: '/404', noindex: true });
+  }
+}

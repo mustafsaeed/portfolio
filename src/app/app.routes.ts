@@ -11,6 +11,7 @@ export const routes: Routes = [
       ]
     : []),
   { path: 'resume', loadComponent: () => import('./pages/resume').then((m) => m.ResumePage) },
+  { path: 'certifications', loadComponent: () => import('./pages/certifications').then((m) => m.CertificationsPage) },
   { path: 'contact', loadComponent: () => import('./pages/contact').then((m) => m.ContactPage) },
   { path: '**', loadComponent: () => import('./pages/not-found').then((m) => m.NotFoundPage) },
 ];

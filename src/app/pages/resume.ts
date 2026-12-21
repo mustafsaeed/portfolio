@@ -60,7 +60,7 @@ import { SeoService } from '../shared/seo.service';
         <section>
           <h2>Certifications</h2>
           <ul>
-            @for (c of certifications; track c) { <li>{{ c }}</li> }
+            @for (c of certifications; track c.name) { <li>{{ c.name }}@if (c.code) { ({{ c.code }}) }, {{ c.issuer }}, {{ c.issued }}</li> }
           </ul>
         </section>
       }

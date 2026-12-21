@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+  <channel>
+    <title>Mustafa Saeed · Blog</title>
+    <link>https://m-saeed.dev/blog/</link>
+    <atom:link href="https://m-saeed.dev/rss.xml" rel="self" type="application/rss+xml"/>
+    <description>Articles on software engineering, infrastructure, .NET and Angular.</description>
+    <language>en</language>
+    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Building my homelab: architecture, automation and lessons learned</title>
+      <link>https://m-saeed.dev/blog/homelab-architecture/</link>
+      <guid isPermaLink="true">https://m-saeed.dev/blog/homelab-architecture/</guid>
+      <pubDate>Sun, 20 Dec 2026 09:00:00 GMT</pubDate>
+      <description>How I built a homelab with a dedicated firewall, a Proxmox host, a k3s cluster and a cloud VPN relay, all managed as code, and what broke along the way.</description>
+      <category>homelab</category>
+      <category>infrastructure</category>
+      <category>kubernetes</category>
+      <category>terraform</category>
+      <category>networking</category>
+    </item>
+  </channel>
+</rss>

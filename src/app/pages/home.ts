@@ -72,6 +72,19 @@ export class HomePage {
   protected readonly latest = SHOW_BLOG ? POSTS.slice(0, 3) : [];
 
   constructor() {
-    inject(SeoService).set({ path: '/' });
+    const seo = inject(SeoService);
+    seo.set({
+      path: '/',
+      jsonLd: [
+        seo.person(),
+        {
+          '@type': 'WebSite',
+          '@id': `${PROFILE.siteUrl}/#website`,
+          name: PROFILE.name,
+          url: PROFILE.siteUrl,
+          publisher: { '@id': `${PROFILE.siteUrl}/#person` },
+        },
+      ],
+    });
   }
 }

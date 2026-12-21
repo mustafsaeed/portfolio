@@ -42,6 +42,6 @@ export class BlogListPage {
   });
 
   constructor() {
-    inject(SeoService).set({ title: 'Blog', path: '/blog', description: 'Articles on .NET, Angular and software engineering.' });
+    inject(SeoService).set({ title: 'Blog', path: '/blog', description: 'Articles by Mustafa Saeed on software engineering, infrastructure, .NET and Angular.' });
   }
 }

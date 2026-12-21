@@ -3,6 +3,7 @@ title: Hello, world
 date: 2026-12-18
 summary: Why I built this site, and how it is hosted for $0.
 tags: [meta, angular]
+draft: true
 ---
 
 This site is built with **Angular**, prerendered to static HTML at build time and hosted for free on **GitHub Pages**.

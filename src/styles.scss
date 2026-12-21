@@ -110,6 +110,83 @@ app-project-card { display: block; height: 100%; }
 .card p { margin: 0.25rem 0 0.75rem; }
 .card-links { display: flex; gap: 1rem; font-weight: 600; font-size: 0.9rem; }
 
+/* Projects: case studies */
+.page-hero { padding: 1rem 0 0.5rem; }
+.case-list { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.5rem; }
+.case {
+  display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 2rem;
+  padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  transition: border-color 0.15s;
+}
+.case:hover { border-color: var(--accent); }
+.case-meta { padding-right: 1.5rem; border-right: 1px dashed var(--border); }
+.case-index { display: block; font-family: var(--mono); font-size: 2.25rem; font-weight: 700; line-height: 1; color: var(--accent); margin-bottom: 1.25rem; }
+.case-meta dl { margin: 0; display: grid; gap: 0.9rem; }
+.case-meta dt, .case-highlight span { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.case-meta dd { margin: 0.15rem 0 0; font-weight: 600; font-size: 0.95rem; }
+.case-body h2 { font-size: 1.5rem; margin: 0 0 0.5rem; }
+.case-summary { font-size: 1.1rem; margin: 0 0 1.1rem; }
+.case-highlight {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.25rem 0.75rem;
+  margin: 0 0 1.1rem; padding: 0.8rem 1rem; border-left: 3px solid var(--accent);
+  background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: 0 4px 4px 0;
+}
+.case-highlight strong { font-size: 1.35rem; letter-spacing: -0.01em; color: var(--accent); }
+.case-highlight span { text-transform: none; letter-spacing: 0; font-size: 0.95rem; }
+.case-desc { color: var(--muted); margin: 0 0 1rem; }
+.case .card-links { margin-top: 0.75rem; }
+
+/* Project cards (home page) */
+.card-eyebrow { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.72rem; margin: 0 0 0.6rem !important; }
+.project-card h3 { font-size: 1.2rem; }
+.card-highlight { font-size: 0.9rem; margin: 0 0 0.75rem !important; padding: 0.5rem 0.75rem; border-left: 3px solid var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); color: var(--muted); }
+.card-highlight strong { color: var(--accent); }
+.project-card .card-links { padding-top: 0.9rem; margin-top: 0.9rem; border-top: 1px solid var(--border); }
+
+@media (max-width: 720px) {
+  .case { grid-template-columns: 1fr; gap: 1.25rem; padding: 1.4rem; }
+  .case-meta { padding: 0 0 1rem; border-right: none; border-bottom: 1px dashed var(--border); display: flex; flex-wrap: wrap; align-items: flex-start; gap: 1rem 1.5rem; }
+  .case-index { margin: 0; font-size: 1.75rem; }
+  .case-meta dl { display: flex; flex-wrap: wrap; gap: 0.75rem 1.5rem; }
+}
+
+/* Certifications */
+.cert-hero { padding: 1rem 0 0.5rem; }
+.cert-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 2rem 0 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+.cert-stats div { padding: 1rem 0; }
+.cert-stats div + div { padding-left: 1.5rem; border-left: 1px solid var(--border); }
+.cert-stats dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.cert-stats dd { margin: 0.2rem 0 0; font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; }
+.cert-list { list-style: none; padding: 0; margin: 2.5rem 0 0; display: grid; gap: 1.5rem; }
+/* A thin inner frame makes each card read like a certificate. */
+.credential {
+  display: grid; grid-template-columns: 96px minmax(0, 1fr) 180px; gap: 1.75rem; align-items: start;
+  padding: 2rem; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+  box-shadow: inset 0 0 0 6px var(--surface), inset 0 0 0 7px var(--border);
+  transition: border-color 0.15s;
+}
+.credential:hover { border-color: var(--accent); }
+.seal { position: relative; width: 96px; height: 96px; }
+.seal svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.seal-ring { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 1.5 3.5; }
+.seal-inner { fill: color-mix(in srgb, var(--accent) 12%, transparent); stroke: var(--accent); stroke-width: 1.5; }
+.seal-code { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-weight: 700; font-size: 0.9rem; color: var(--accent); }
+.credential-issuer { color: var(--accent); font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.78rem; margin: 0 0 0.4rem; }
+.credential h2 { font-size: 1.35rem; margin: 0 0 0.6rem; }
+.credential-desc { margin: 0 0 0.9rem; }
+.credential .tags { margin-bottom: 0; }
+.credential-side { display: flex; flex-direction: column; align-items: flex-start; gap: 1rem; padding-left: 1.5rem; border-left: 1px dashed var(--border); }
+.credential-date { margin: 0; font-weight: 600; }
+.credential-date span { display: block; font-size: 0.72rem; font-weight: 500; text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+@media (max-width: 720px) {
+  .credential { grid-template-columns: 64px minmax(0, 1fr); gap: 1.1rem; padding: 1.4rem; }
+  .seal { width: 64px; height: 64px; }
+  .seal-code { font-size: 0.7rem; }
+  .credential-side { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 1.5rem; padding: 1rem 0 0; border-left: none; border-top: 1px dashed var(--border); }
+  .cert-stats dd { font-size: 1.2rem; }
+  .cert-stats div + div { padding-left: 0.9rem; }
+}
+
 /* Blog */
 .post-list { list-style: none; padding: 0; margin: 0; }
 .post-list li { display: flex; justify-content: space-between; gap: 1rem; padding: 0.8rem 0; border-bottom: 1px solid var(--border); }
@@ -126,6 +203,8 @@ app-project-card { display: block; height: 100%; }
 .prose { margin-top: 2rem; font-size: 1.05rem; }
 .prose h2 { margin-top: 2.5rem; }
 .prose img { max-width: 100%; border-radius: var(--radius); }
+/* Diagrams break out of the text column to the full page width so their labels stay readable. */
+.prose img[src$='.svg'] { display: block; width: min(calc(var(--maxw) - 2.5rem), calc(100vw - 2.5rem)); max-width: none; position: relative; left: 50%; transform: translateX(-50%); margin: 2rem 0; }
 .prose blockquote { margin: 1.5rem 0; padding: 0.5rem 1.25rem; border-left: 3px solid var(--accent); color: var(--muted); background: var(--surface); border-radius: 0 8px 8px 0; }
 .prose :not(pre) > code { font-family: var(--mono); font-size: 0.9em; background: var(--surface); border: 1px solid var(--border); padding: 0.1em 0.35em; border-radius: 6px; }
 .prose pre { border-radius: var(--radius); overflow-x: auto; border: 1px solid var(--border); }
