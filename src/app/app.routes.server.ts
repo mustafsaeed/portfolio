@@ -1,6 +1,7 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { POSTS } from './content/posts.generated';
 import { SHOW_BLOG } from './content/profile';
+import { PRODUCTS } from './content/products';
 
 // Every route is prerendered to static HTML at build time (no server needed).
 export const serverRoutes: ServerRoute[] = [
@@ -18,5 +19,11 @@ export const serverRoutes: ServerRoute[] = [
         },
       ]
     : []),
+  // Each product's page and privacy policy, in both languages.
+  ...['products/:slug', 'products/:slug/privacy', 'es/products/:slug', 'es/products/:slug/privacy'].map((path) => ({
+    path,
+    renderMode: RenderMode.Prerender as const,
+    getPrerenderParams: async () => PRODUCTS.map((p) => ({ slug: p.slug })),
+  })),
   { path: '**', renderMode: RenderMode.Prerender },
 ];

@@ -18,7 +18,7 @@ describe('App', () => {
     const el = fixture.nativeElement as HTMLElement;
     expect(el.querySelector('.brand')?.textContent).toContain(PROFILE.name);
     const links = [...el.querySelectorAll('.nav li a')].map((a) => a.textContent?.trim());
-    expect(links).toEqual(['Home', 'Projects', ...(SHOW_BLOG ? ['Blog'] : []), 'Resume', 'Certifications', 'Contact', 'Work with me']);
+    expect(links).toEqual(['Home', 'Projects', 'Products', ...(SHOW_BLOG ? ['Blog'] : []), 'Resume', 'Certifications', 'Contact', 'Work with me']);
   });
 
   it('opens and closes the mobile menu', async () => {

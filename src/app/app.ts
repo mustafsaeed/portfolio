@@ -90,6 +90,7 @@ export class App {
   private static readonly items: { path: string; key: keyof UiText['nav'] }[] = [
     { path: '/', key: 'home' },
     { path: '/projects', key: 'projects' },
+    { path: '/products', key: 'products' },
     ...(SHOW_BLOG ? [{ path: '/blog', key: 'blog' as const }] : []),
     { path: '/resume', key: 'resume' },
     { path: '/certifications', key: 'certifications' },

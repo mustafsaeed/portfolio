@@ -8,6 +8,9 @@ function pages(lang: Lang): Routes {
   return [
     { path: '', data, loadComponent: () => import('./pages/home').then((m) => m.HomePage) },
     { path: 'projects', data, loadComponent: () => import('./pages/projects').then((m) => m.ProjectsPage) },
+    { path: 'products', data, loadComponent: () => import('./pages/products').then((m) => m.ProductsPage) },
+    { path: 'products/:slug', data, loadComponent: () => import('./pages/product').then((m) => m.ProductPage) },
+    { path: 'products/:slug/privacy', data, loadComponent: () => import('./pages/product-privacy').then((m) => m.ProductPrivacyPage) },
     ...(SHOW_BLOG
       ? [
           { path: 'blog', data, loadComponent: () => import('./pages/blog-list').then((m) => m.BlogListPage) },

@@ -5,6 +5,7 @@ import {
   CERTIFICATIONS_ES, EDUCATION_ES, EXPERIENCE_ES, PROFILE_ES, PROJECTS_ES, SERVICES_ES,
   SKILL_GROUPS_ES, SKILL_ITEMS_ES, dateEs,
 } from './profile.es';
+import { PRODUCTS, PRODUCTS_ES } from './products';
 
 const EN = {
   profile: PROFILE,
@@ -14,6 +15,7 @@ const EN = {
   education: EDUCATION,
   certifications: CERTIFICATIONS as Certification[],
   services: SERVICES,
+  products: PRODUCTS,
 };
 
 export type Content = typeof EN;
@@ -43,6 +45,7 @@ const ES: Content = {
     issued: dateEs(c.issued, true),
   })),
   services: SERVICES.map((s) => ({ ...s, ...SERVICES_ES[s.id] })),
+  products: PRODUCTS.map((p) => ({ ...p, ...PRODUCTS_ES[p.slug] })),
 };
 
 export function content(lang: 'en' | 'es'): Content {
