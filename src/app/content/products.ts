@@ -22,7 +22,7 @@ export interface Product {
   offer: { amount: string; currency: string };
   /** e.g. 'One-time purchase · 7-day free trial'. */
   priceNote: string;
-  /** 'soon' until the store listing is live; then set storeUrl and 'available'. */
+  /** 'soon' until the store listing is live, then 'available'. The store link shows only when 'available'. */
   status: 'soon' | 'available';
   storeUrl?: string;
   storeName: string;
@@ -53,7 +53,9 @@ export const PRODUCTS: Product[] = [
     price: 'US$10',
     offer: { amount: '10.00', currency: 'USD' },
     priceNote: 'One-time purchase · 7-day free trial',
+    // In Store certification since 2026-12-23: set 'available' once the listing is published.
     status: 'soon',
+    storeUrl: 'https://apps.microsoft.com/detail/9NSXKK4JMT93',
     storeName: 'Microsoft Store',
     icon: '/assets/products/timepaid/icon.png',
     screenshots: [

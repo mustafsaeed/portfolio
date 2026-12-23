@@ -26,9 +26,15 @@ describe('products', () => {
     }
   });
 
-  it('links to the store only once the listing is live', () => {
+  it('has a store link for every available product', () => {
     for (const p of PRODUCTS) {
-      expect(p.status === 'available').toBe(Boolean(p.storeUrl));
+      if (p.status === 'available') expect(p.storeUrl).toBeTruthy();
+    }
+  });
+
+  it('uses Microsoft Store links with a 12-character Store ID', () => {
+    for (const p of PRODUCTS.filter((x) => x.storeUrl)) {
+      expect(p.storeUrl).toMatch(/^https:\/\/apps\.microsoft\.com\/detail\/9[A-Z0-9]{11}$/);
     }
   });
 });
