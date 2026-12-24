@@ -16,7 +16,7 @@ export interface Product {
   privacy: string;
   /** e.g. 'Windows 10 and 11'. */
   platform: string;
-  /** Display price, e.g. 'US$10'. */
+  /** Display price, e.g. '€24.99'. */
   price: string;
   /** Machine-readable price for search engines. */
   offer: { amount: string; currency: string };
@@ -52,11 +52,12 @@ export const PRODUCTS: Product[] = [
     privacy:
       'Timepaid has no account, no ads and no analytics. Everything you enter stays in a database on your PC, and only buying the app goes online, through the Microsoft Store.',
     platform: 'Windows 10 and 11',
-    price: 'US$10',
-    offer: { amount: '10.00', currency: 'USD' },
-    priceNote: 'One-time purchase · 7-day free trial',
-    // In Store certification since 2026-12-23: set 'available' once the listing is published.
-    status: 'soon',
+    price: '€24.99',
+    offer: { amount: '24.99', currency: 'EUR' },
+    // Launch sale ends 2027-01-15: remove the sale part then.
+    priceNote: 'One-time purchase · 30-day free trial · 50% off until 15 January · Not available in Spain or Latin America',
+    // Live in the Microsoft Store since 2026-12-24.
+    status: 'available',
     storeUrl: 'https://apps.microsoft.com/detail/9NSXKK4JMT93',
     storeName: 'Microsoft Store',
     icon: '/assets/products/timepaid/icon.png',
@@ -96,8 +97,8 @@ export const PRODUCTS_ES: Record<string, Partial<Product>> = {
     privacy:
       'Timepaid no tiene cuenta, ni anuncios, ni analíticas. Todo lo que introduces se queda en una base de datos en tu PC, y solo la compra de la aplicación se conecta a internet, a través de Microsoft Store.',
     platform: 'Windows 10 y 11',
-    price: '10 US$',
-    priceNote: 'Pago único · 7 días de prueba gratis',
+    price: '24,99 €',
+    priceNote: 'Pago único · 30 días de prueba gratis · 50 % de descuento hasta el 15 de enero · No disponible en España ni en Latinoamérica',
     screenshots: [
       { src: '/assets/products/timepaid/home.es.png', alt: 'Inicio: el temporizador en marcha, las horas de la semana, el trabajo sin facturar y las facturas pendientes' },
       { src: '/assets/products/timepaid/time.es.png', alt: 'Tiempo: los registros de la semana agrupados por día, con el total de cada día' },

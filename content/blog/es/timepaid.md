@@ -30,7 +30,7 @@ Timepaid es para autónomos y freelancers que trabajan frente al ordenador: desa
 
 Tres decisiones marcan todo lo demás:
 
-- **Pagas una vez.** 10 US$ en un pago único en Microsoft Store (la Store te lo muestra en euros), con 7 días de prueba gratis. Sin suscripción y sin cuota mensual.
+- **Pagas una vez.** 24,99 € en un pago único en Microsoft Store, con 30 días de prueba gratis. Sin suscripción y sin cuota mensual.
 - **Tus datos se quedan en tu PC.** Sin cuenta, sin inicio de sesión y sin servidor de sincronización. Timepaid no hace ninguna conexión a internet por su cuenta; solo se conecta cuando la compras, y eso ocurre en la ventana de la propia Microsoft Store.
 - **Sin rastreo.** Ni telemetría, ni analíticas, ni anuncios.
 
@@ -179,7 +179,7 @@ Algunas cosas que aprendí por el camino:
 
 - **Primero, WACK.** El Windows App Certification Kit instala el paquete y le pasa una batería de comprobaciones. Necesita el modo de desarrollador o un paquete firmado con un certificado de confianza en el PC. Timepaid lo pasó; dos pruebas opcionales dieron avisos que no requieren cambios, ambos causados por el propio Windows App SDK y por lanzar procesos normales de una app de confianza plena (abrir el Explorador, el correo o reiniciar tras una restauración).
 - **runFullTrust es una capacidad restringida.** Una aplicación WinUI 3 empaquetada se ejecuta con confianza plena, así que su manifiesto declara la capacidad restringida `runFullTrust`. Las capacidades restringidas se revisan al enviar la aplicación, y el envío tiene que explicar por qué la necesita.
-- **La licencia de prueba.** Los 7 días de prueba se configuran en Partner Center, no en el código, así que cambiarlos no necesita una nueva versión. La aplicación lee la licencia de la Store con `Windows.Services.Store`. Durante la prueba, un aviso pequeño muestra los días que quedan y un botón Comprar. Cuando termina, solo se abre una página de «prueba terminada» con Comprar, Exportar todos los datos y Abrir la carpeta de copias: no se borra ni se bloquea nada, y al comprar la aplicación se abre con normalidad. Si el servicio de licencias falla, la aplicación lo registra y la da por comprada antes que dejar fuera a alguien que ha pagado. La regla es una pequeña función en Core, con pruebas.
+- **La licencia de prueba.** Los días de prueba (ahora 30) se configuran en Partner Center, no en el código, así que cambiarlos no necesita una nueva versión. La aplicación lee la licencia de la Store con `Windows.Services.Store`. Durante la prueba, un aviso pequeño muestra los días que quedan y un botón Comprar. Cuando termina, solo se abre una página de «prueba terminada» con Comprar, Exportar todos los datos y Abrir la carpeta de copias: no se borra ni se bloquea nada, y al comprar la aplicación se abre con normalidad. Si el servicio de licencias falla, la aplicación lo registra y la da por comprada antes que dejar fuera a alguien que ha pagado. La regla es una pequeña función en Core, con pruebas.
 - **La ficha de la Store también es trabajo.** Dos idiomas (el paquete declara inglés y español, así que Partner Center pide las dos fichas), capturas en cada idioma, una política de privacidad publicada, el cuestionario de clasificación por edades y una categoría. Las capturas salen de una herramienta de datos de demostración que forma parte de la solución, así que se pueden repetir tras cada cambio de interfaz sin escribir datos falsos a mano.
 
 ## Lecciones aprendidas
@@ -204,7 +204,7 @@ Algunas cosas que aprendí por el camino:
 
 ## Pruébala
 
-Timepaid cuesta 10 US$ en un pago único, con 7 días de prueba gratis. Todo lo que introduzcas durante la prueba se conserva al comprarla, y puedes exportar tus datos cuando quieras, en la prueba o no.
+Timepaid cuesta 24,99 € en un pago único, con 30 días de prueba gratis. Por ahora no está disponible en España ni en Latinoamérica. Todo lo que introduzcas durante la prueba se conserva al comprarla, y puedes exportar tus datos cuando quieras, en la prueba o no.
 
 - **Descárgala:** [Timepaid en Microsoft Store](https://apps.microsoft.com/detail/9NSXKK4JMT93)
 - **Detalles, capturas y la política de privacidad:** [la página de Timepaid en esta web](/es/products/timepaid/)

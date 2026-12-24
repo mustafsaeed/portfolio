@@ -30,7 +30,7 @@ Timepaid is for freelancers who work at a desk: developers, designers, writers a
 
 Three choices shape everything else:
 
-- **Pay once.** US$10, a one-time purchase in the Microsoft Store, with a 7-day free trial. No subscription, no monthly fee.
+- **Pay once.** €24.99, a one-time purchase in the Microsoft Store, with a 30-day free trial. No subscription, no monthly fee.
 - **Your data stays on your PC.** No account, no sign-in, no sync server. Timepaid makes no network calls of its own; the only time it goes online is when you buy it, and that happens in the Microsoft Store's own window.
 - **No tracking.** No telemetry, no analytics, no ads.
 
@@ -179,7 +179,7 @@ A few things I learned on the way to submitting:
 
 - **WACK first.** The Windows App Certification Kit installs your package and runs a set of checks. It needs Developer Mode or a package signed with a certificate the PC trusts. Timepaid passed overall; two optional tests reported findings that need no change, both caused by the Windows App SDK itself and by ordinary full-trust process starts (opening Explorer, the mail app, restarting after a restore).
 - **runFullTrust is a restricted capability.** A packaged WinUI 3 desktop app runs as a full-trust process, so its manifest declares the `runFullTrust` restricted capability. Restricted capabilities are reviewed at submission, so the submission has to say why the app needs it.
-- **Trial licensing.** The 7-day trial is set in Partner Center, not in code, so changing it needs no new release. The app reads the Store license through `Windows.Services.Store`. During the trial a small banner shows the days left and a Buy button. When it ends, only a "trial ended" page opens, with Buy, Export all data and Open backup folder: nothing is deleted or locked away, and buying opens the app as normal. If the license service fails, the app logs it and treats the copy as bought rather than lock out someone who paid. The rule itself is a small function in Core, with tests.
+- **Trial licensing.** The trial (now 30 days) is set in Partner Center, not in code, so changing it needs no new release. The app reads the Store license through `Windows.Services.Store`. During the trial a small banner shows the days left and a Buy button. When it ends, only a "trial ended" page opens, with Buy, Export all data and Open backup folder: nothing is deleted or locked away, and buying opens the app as normal. If the license service fails, the app logs it and treats the copy as bought rather than lock out someone who paid. The rule itself is a small function in Core, with tests.
 - **The listing is work too.** Two languages (the package declares English and Spanish, so Partner Center asks for both listings), screenshots in each language, a hosted privacy policy, an age rating questionnaire and a category. Screenshots come from a demo-data tool in the solution, so they can be retaken after every UI change without typing fake data by hand.
 
 ## Lessons learned
@@ -204,7 +204,7 @@ A few things I learned on the way to submitting:
 
 ## Try it
 
-Timepaid is a one-time purchase of US$10, with a 7-day free trial. Everything you enter during the trial is kept when you buy, and you can export your data at any time, trial or not.
+Timepaid is a one-time purchase of €24.99, with a 30-day free trial. It is not available in Spain or Latin America for now. Everything you enter during the trial is kept when you buy, and you can export your data at any time, trial or not.
 
 - **Get it:** [Timepaid on the Microsoft Store](https://apps.microsoft.com/detail/9NSXKK4JMT93)
 - **Details, screenshots and the privacy policy:** [the Timepaid page on this site](/products/timepaid/)
