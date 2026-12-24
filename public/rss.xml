@@ -6,7 +6,19 @@
     <atom:link href="https://m-saeed.dev/rss.xml" rel="self" type="application/rss+xml"/>
     <description>Articles on software engineering, infrastructure, .NET and Angular.</description>
     <language>en</language>
-    <lastBuildDate>Sun, 20 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 09:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Building Timepaid: an offline time tracking and invoicing app for freelancers</title>
+      <link>https://m-saeed.dev/blog/timepaid/</link>
+      <guid isPermaLink="true">https://m-saeed.dev/blog/timepaid/</guid>
+      <pubDate>Thu, 24 Dec 2026 09:00:00 GMT</pubDate>
+      <description>Why I built a Windows app that tracks your hours and turns them into invoices for a one-time price, with no account and no cloud, and how it's built with WinUI 3, .NET 10, EF Core, SQLite and QuestPDF.</description>
+      <category>timepaid</category>
+      <category>dotnet</category>
+      <category>winui</category>
+      <category>freelancing</category>
+      <category>windows</category>
+    </item>
     <item>
       <title>Building my homelab: architecture, automation and lessons learned</title>
       <link>https://m-saeed.dev/blog/homelab-architecture/</link>

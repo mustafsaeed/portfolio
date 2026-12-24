@@ -24,6 +24,9 @@ import { NotFoundPage } from './not-found';
             } @else {
               <span class="availability"><span class="dot soon" aria-hidden="true"></span>{{ t.products.onStore }} {{ p.storeName }}</span>
             }
+            @if (p.post) {
+              <a class="btn" [routerLink]="link('/blog/' + p.post)">{{ t.products.story }}</a>
+            }
             <a class="btn" [routerLink]="link('/products/' + p.slug + '/privacy')">{{ t.products.privacy }}</a>
           </div>
         </div>

@@ -1,5 +1,6 @@
 import { content } from './content';
 import { PRODUCT_DOCS } from './product-docs.generated';
+import { POSTS } from './posts.generated';
 import { PRODUCTS, PRODUCTS_ES } from './products';
 
 describe('products', () => {
@@ -22,6 +23,14 @@ describe('products', () => {
       for (const lang of ['en', 'es'] as const) {
         const doc = PRODUCT_DOCS.find((d) => d.product === p.slug && d.kind === 'privacy' && d.lang === lang);
         expect(doc?.html).toContain(p.supportEmail);
+      }
+    }
+  });
+
+  it('links only to blog posts that exist in both languages', () => {
+    for (const p of PRODUCTS.filter((x) => x.post)) {
+      for (const lang of ['en', 'es'] as const) {
+        expect(POSTS.some((post) => post.slug === p.post && post.lang === lang && !post.draft)).toBe(true);
       }
     }
   });

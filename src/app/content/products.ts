@@ -33,6 +33,8 @@ export interface Product {
   requirements: string[];
   supportEmail: string;
   tech: string[];
+  /** Slug of a blog post about the product, linked from its page (the post exists in both languages). */
+  post?: string;
 }
 
 export const PRODUCTS: Product[] = [
@@ -77,6 +79,7 @@ export const PRODUCTS: Product[] = [
     requirements: ['Windows 10 version 2004 or later, or Windows 11', 'x64 or ARM64 PC', 'Keyboard and mouse'],
     supportEmail: 'support@m-saeed.dev',
     tech: ['.NET', 'WinUI 3', 'SQLite'],
+    post: 'timepaid',
   },
 ];
 
