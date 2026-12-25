@@ -8,7 +8,7 @@
     "start": "ng serve",
     "prebuild": "npm run content",
     "build": "ng build",
-    "postbuild": "node scripts/postbuild.mjs",
+    "postbuild": "node scripts/postbuild.mjs && node scripts/check-links.mjs",
     "watch": "ng build --watch --configuration development",
     "pretest": "npm run content",
     "test": "ng test"
