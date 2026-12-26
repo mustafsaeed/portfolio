@@ -46,7 +46,7 @@ const en = {
   products: {
     eyebrow: 'Apps',
     title: 'Products',
-    lead: 'Small, focused apps I build and sell. Pay once, no subscriptions, and your data stays on your device.',
+    lead: 'Small, focused apps I build. Free or a one-time price, no subscriptions, and your data stays on your device.',
     details: 'Details →',
     privacy: 'Privacy policy',
     story: 'How I built it',
@@ -65,7 +65,9 @@ const en = {
     backTo: '← Back to',
     updated: 'Last updated',
     otherLang: 'Leer en español',
-    seo: 'Apps by Mustafa Saeed: small, focused Windows apps you pay for once.',
+    credits: 'Photo and recipe credits',
+    creditsNote: 'The screenshots show these photos and recipe text, cropped or shortened. Thank you to everyone who shared them.',
+    seo: 'Apps by Mustafa Saeed: small, focused Windows apps, free or for a one-time price.',
   },
   resume: {
     title: 'Resume',
@@ -196,7 +198,7 @@ const es: UiText = {
   products: {
     eyebrow: 'Aplicaciones',
     title: 'Productos',
-    lead: 'Aplicaciones pequeñas y concretas que creo y vendo. Pagas una vez, sin suscripciones, y tus datos se quedan en tu dispositivo.',
+    lead: 'Aplicaciones pequeñas y concretas que creo. Gratis o de pago único, sin suscripciones, y tus datos se quedan en tu dispositivo.',
     details: 'Detalles →',
     privacy: 'Política de privacidad',
     story: 'Cómo la construí',
@@ -215,7 +217,9 @@ const es: UiText = {
     backTo: '← Volver a',
     updated: 'Última actualización',
     otherLang: 'Read in English',
-    seo: 'Aplicaciones de Mustafa Saeed: aplicaciones de Windows pequeñas y concretas que pagas una sola vez.',
+    credits: 'Créditos de las fotos y la receta',
+    creditsNote: 'Las capturas muestran estas fotos y el texto de una receta, recortados o abreviados. Gracias a quienes los compartieron.',
+    seo: 'Aplicaciones de Mustafa Saeed: aplicaciones de Windows pequeñas y concretas, gratis o de pago único.',
   },
   resume: {
     title: 'CV',

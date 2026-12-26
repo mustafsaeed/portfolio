@@ -3,6 +3,17 @@
 // Each product's privacy policy is Markdown in content/products/<slug>/.
 // ─────────────────────────────────────────────────────────────────────────────
 
+import { VEGAN_HANDBOOK_CREDITS } from './vegan-handbook-credits';
+
+/** Someone else's openly licensed work that shows in the screenshots. */
+export interface Credit {
+  title: string;
+  url: string;
+  authors: string;
+  licence: string;
+  licenceUrl: string;
+}
+
 export interface Product {
   /** URL name: /products/<slug>. Must match its folder in content/products/. */
   slug: string;
@@ -33,6 +44,10 @@ export interface Product {
   requirements: string[];
   supportEmail: string;
   tech: string[];
+  /** schema.org applicationCategory; BusinessApplication when left out. */
+  category?: string;
+  /** Licences such as CC BY ask for credit wherever the work is shown, so the page lists these under the screenshots. */
+  credits?: Credit[];
   /** Slug of a blog post about the product, linked from its page (the post exists in both languages). */
   post?: string;
 }
@@ -82,6 +97,48 @@ export const PRODUCTS: Product[] = [
     tech: ['.NET', 'WinUI 3', 'SQLite'],
     post: 'timepaid',
   },
+  {
+    slug: 'vegan-handbook',
+    name: 'Vegan Handbook',
+    tagline: 'Vegan recipes that work offline, on Windows.',
+    summary:
+      'Vegan recipes with a photo for every dish, amounts that change with the number of servings, and allergens listed on each recipe. Free, with no ads and no account.',
+    description: [
+      'Vegan Handbook is a small cookbook for your PC: mains, soups, salads, breakfasts and sweets, in English, Spanish and Arabic.',
+      'Version 2.0 is a complete rewrite of the app, with all new recipes. It is free, and every recipe is included.',
+      'It works offline. There is no account, there are no ads, and what you do in the app stays on your PC.',
+    ],
+    privacy:
+      'Vegan Handbook has no account, no ads and no analytics. Your favourites and settings stay in a file on your PC, and your searches are not recorded.',
+    platform: 'Windows 10 and 11',
+    price: 'Free',
+    offer: { amount: '0', currency: 'EUR' },
+    priceNote: 'No ads · No account · Every recipe included',
+    category: 'LifestyleApplication',
+    status: 'soon',
+    storeName: 'Microsoft Store',
+    icon: '/assets/products/vegan-handbook/icon.png',
+    screenshots: [
+      { src: '/assets/products/vegan-handbook/home.webp', alt: 'Home: today’s pick with its photo, time and allergens, and recipes ready in 30 minutes' },
+      { src: '/assets/products/vegan-handbook/recipes.webp', alt: 'Recipes: a grid of dishes with filters for category, total time and allergens to avoid' },
+      { src: '/assets/products/vegan-handbook/recipe.webp', alt: 'A bean chilli recipe with its photo, times, ingredients and method' },
+      { src: '/assets/products/vegan-handbook/cook.webp', alt: 'The same recipe changed from 4 to 6 servings, with new amounts such as 1 ½ onions' },
+      { src: '/assets/products/vegan-handbook/search.webp', alt: 'Dark theme: searching for lentil finds four recipes' },
+      { src: '/assets/products/vegan-handbook/arabic.webp', alt: 'The bean chilli recipe in Arabic, laid out from right to left' },
+    ],
+    features: [
+      { title: 'Find something to cook', text: 'Search by dish or ingredient, or filter by category and total time. Home suggests a recipe for the day and dishes ready in 30 minutes.' },
+      { title: 'Cook for any number', text: 'Set the servings from 1 to 20 and the amounts change, also inside the steps. The app reminds you that times and pot size may need to change too.' },
+      { title: 'Allergens on every recipe', text: 'Each recipe says what it contains and what it may contain. Choose what to avoid, and recipes that contain it are hidden. Products differ, so always read the label.' },
+      { title: 'Three languages', text: 'English, Spanish and Arabic, with a full right-to-left layout. Change the language at any time in Settings.' },
+      { title: 'Credit where it is due', text: 'The recipes and photos come from open sources. Every recipe names its authors, source and licence, for the text and the photo.' },
+      { title: 'Offline and private', text: 'Recipes and photos are part of the app. No account, no ads and no tracking, and your favourites stay on your PC.' },
+    ],
+    requirements: ['Windows 10 version 1809 or later, or Windows 11', 'x64, x86 or ARM64 PC'],
+    supportEmail: 'support@m-saeed.dev',
+    tech: ['.NET', 'C#', 'WinUI 3'],
+    credits: VEGAN_HANDBOOK_CREDITS,
+  },
 ];
 
 export const PRODUCTS_ES: Record<string, Partial<Product>> = {
@@ -116,5 +173,37 @@ export const PRODUCTS_ES: Record<string, Partial<Product>> = {
       { title: 'Tus datos, en tu PC', text: 'Funciona totalmente sin conexión. Copias de seguridad automáticas en tu carpeta Documentos, restauración con un clic y exportación completa a CSV cuando quieras.' },
     ],
     requirements: ['Windows 10 versión 2004 o posterior, o Windows 11', 'PC x64 o ARM64', 'Teclado y ratón'],
+  },
+  'vegan-handbook': {
+    tagline: 'Recetas veganas que funcionan sin conexión, en Windows.',
+    summary:
+      'Recetas veganas con una foto de cada plato, cantidades que cambian según las raciones y los alérgenos indicados en cada receta. Gratis, sin anuncios y sin cuenta.',
+    description: [
+      'Vegan Handbook es un pequeño recetario para tu PC: platos principales, sopas, ensaladas, desayunos y dulces, en español, inglés y árabe.',
+      'La versión 2.0 es una aplicación reescrita por completo, con recetas nuevas. Es gratis e incluye todas las recetas.',
+      'Funciona sin conexión. No hay cuenta ni anuncios, y lo que haces en la aplicación se queda en tu PC.',
+    ],
+    privacy:
+      'Vegan Handbook no tiene cuenta, ni anuncios, ni analíticas. Tus favoritos y ajustes se quedan en un archivo en tu PC, y no se registran tus búsquedas.',
+    platform: 'Windows 10 y 11',
+    price: 'Gratis',
+    priceNote: 'Sin anuncios · Sin cuenta · Todas las recetas incluidas',
+    screenshots: [
+      { src: '/assets/products/vegan-handbook/home.es.webp', alt: 'Inicio: la receta de hoy con su foto, tiempo y alérgenos, y recetas listas en 30 minutos' },
+      { src: '/assets/products/vegan-handbook/recipes.es.webp', alt: 'Recetas: los platos en cuadrícula, con filtros de categoría, tiempo total y alérgenos que evitar' },
+      { src: '/assets/products/vegan-handbook/recipe.es.webp', alt: 'La receta del chili de alubias con su foto, tiempos, ingredientes y elaboración' },
+      { src: '/assets/products/vegan-handbook/cook.es.webp', alt: 'La misma receta cambiada de 4 a 6 raciones, con cantidades nuevas como 1 ½ cebollas' },
+      { src: '/assets/products/vegan-handbook/search.es.webp', alt: 'Tema oscuro: al buscar lentejas aparecen cuatro recetas' },
+      { src: '/assets/products/vegan-handbook/arabic.es.webp', alt: 'La receta del chili de alubias en árabe, escrita de derecha a izquierda' },
+    ],
+    features: [
+      { title: 'Encuentra qué cocinar', text: 'Busca por plato o ingrediente, o filtra por categoría y tiempo total. Inicio propone una receta para hoy y platos listos en 30 minutos.' },
+      { title: 'Cocina para los que seáis', text: 'Elige de 1 a 20 raciones y las cantidades cambian, también dentro de los pasos. La aplicación te recuerda que quizá haya que ajustar los tiempos y la olla.' },
+      { title: 'Alérgenos en cada receta', text: 'Cada receta indica qué contiene y qué puede contener. Elige lo que quieres evitar y se ocultan las recetas que lo contienen. Los productos varían: lee siempre la etiqueta.' },
+      { title: 'Tres idiomas', text: 'Español, inglés y árabe, con diseño completo de derecha a izquierda. Cambia de idioma cuando quieras en Ajustes.' },
+      { title: 'Cada autor, con su nombre', text: 'Las recetas y las fotos proceden de fuentes abiertas. Cada receta indica los autores, la fuente y la licencia del texto y de la foto.' },
+      { title: 'Sin conexión y privada', text: 'Las recetas y las fotos forman parte de la aplicación. Sin cuenta, sin anuncios y sin seguimiento, y tus favoritos se quedan en tu PC.' },
+    ],
+    requirements: ['Windows 10 versión 1809 o posterior, o Windows 11', 'PC x64, x86 o ARM64'],
   },
 };

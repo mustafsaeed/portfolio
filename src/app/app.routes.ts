@@ -26,6 +26,7 @@ function pages(lang: Lang): Routes {
 
 export const routes: Routes = [
   { path: 'es', children: [...pages('es'), { path: '**', data: { lang: 'es' }, loadComponent: () => import('./pages/not-found').then((m) => m.NotFoundPage) }] },
+  { path: 'products/:slug/privacy/ar', data: { lang: 'en', docLang: 'ar' }, loadComponent: () => import('./pages/product-privacy').then((m) => m.ProductPrivacyPage) },
   ...pages('en'),
   { path: '**', data: { lang: 'en' }, loadComponent: () => import('./pages/not-found').then((m) => m.NotFoundPage) },
 ];

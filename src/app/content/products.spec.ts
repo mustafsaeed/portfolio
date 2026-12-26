@@ -12,8 +12,8 @@ describe('products', () => {
       const t = es.find((x) => x.slug === p.slug)!;
       expect(t.tagline).not.toBe(p.tagline);
       expect(t.features.length).toBe(p.features.length);
-      // Spanish screenshots show the Spanish app: the same shots, in order, as <name>.es.png.
-      expect(t.screenshots.map((s) => s.src)).toEqual(p.screenshots.map((s) => s.src.replace(/\.png$/, '.es.png')));
+      // Spanish screenshots show the Spanish app: the same shots, in order, as <name>.es.png or .webp.
+      expect(t.screenshots.map((s) => s.src)).toEqual(p.screenshots.map((s) => s.src.replace(/\.(png|webp)$/, '.es.$1')));
       expect(t.offer).toEqual(p.offer);
     }
   });
@@ -25,6 +25,13 @@ describe('products', () => {
         expect(doc?.html).toContain(p.supportEmail);
       }
     }
+  });
+
+  it('has Vegan Handbook’s privacy policy in Arabic too, and credits for the photos in its screenshots', () => {
+    expect(PRODUCT_DOCS.find((d) => d.product === 'vegan-handbook' && d.lang === 'ar')?.html).toContain('support@m-saeed.dev');
+    const credits = PRODUCTS.find((p) => p.slug === 'vegan-handbook')!.credits!;
+    expect(credits.length).toBe(31);
+    for (const c of credits) expect(c.title && c.authors && c.licence && c.url.startsWith('https://') && c.licenceUrl.startsWith('https://')).toBeTruthy();
   });
 
   it('links only to blog posts that exist in both languages', () => {

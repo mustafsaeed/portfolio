@@ -60,13 +60,14 @@ export const POSTS: Post[] = ${JSON.stringify(posts, null, 2)};
 `,
 );
 
-// Product legal pages: content/products/<slug>/privacy.md (English) and privacy.es.md (Spanish).
+// Product legal pages: content/products/<slug>/privacy.md (English), privacy.es.md (Spanish)
+// and, for apps in Arabic, privacy.ar.md at /products/<slug>/privacy/ar/.
 const productsDir = join(root, 'content/products');
 const productSlugs = existsSync(productsDir)
   ? readdirSync(productsDir, { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name).sort()
   : [];
 const productDocs = productSlugs.flatMap((slug) =>
-  [['en', 'privacy.md'], ['es', 'privacy.es.md']]
+  [['en', 'privacy.md'], ['es', 'privacy.es.md'], ['ar', 'privacy.ar.md']]
     .filter(([, file]) => existsSync(join(productsDir, slug, file)))
     .map(([lang, file]) => {
       const { data, content } = matter(readFileSync(join(productsDir, slug, file), 'utf8'));
@@ -103,6 +104,7 @@ for (const path of ['', 'projects', ...productPaths, 'resume', 'certifications',
   const lastmod = path === 'blog' ? latest : undefined;
   entries.push({ lang: 'en', path, lastmod, alt: ['en', 'es'] }, { lang: 'es', path, lastmod, alt: ['en', 'es'] });
 }
+for (const d of productDocs.filter((x) => x.lang === 'ar')) entries.push({ lang: 'en', path: `products/${d.product}/privacy/ar`, alt: [] });
 if (showBlog) {
   for (const p of enPosts) {
     const es = esPosts.find((e) => e.slug === p.slug);

@@ -48,6 +48,17 @@ import { NotFoundPage } from './not-found';
             </li>
           }
         </ul>
+        @if (p.credits; as credits) {
+          <details class="photo-credits">
+            <summary>{{ t.products.credits }}</summary>
+            <p class="muted">{{ t.products.creditsNote }}</p>
+            <ul>
+              @for (c of credits; track c.url) {
+                <li><a [href]="c.url" target="_blank" rel="noopener">{{ c.title }}</a>, {{ c.authors }}, <a [href]="c.licenceUrl" target="_blank" rel="noopener">{{ c.licence }}</a></li>
+              }
+            </ul>
+          </details>
+        }
       </section>
 
       <section>
@@ -118,7 +129,7 @@ export class ProductPage {
           image: `${PROFILE.siteUrl}${p.icon}`,
           screenshot: p.screenshots.map((s) => `${PROFILE.siteUrl}${s.src}`),
           operatingSystem: 'Windows 10, Windows 11',
-          applicationCategory: 'BusinessApplication',
+          applicationCategory: p.category ?? 'BusinessApplication',
           offers: { '@type': 'Offer', price: p.offer.amount, priceCurrency: p.offer.currency },
           author: { '@type': 'Person', name: PROFILE.name, url: PROFILE.siteUrl },
         },

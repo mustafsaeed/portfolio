@@ -1,6 +1,7 @@
 import { RenderMode, ServerRoute } from '@angular/ssr';
 import { POSTS } from './content/posts.generated';
 import { SHOW_BLOG } from './content/profile';
+import { PRODUCT_DOCS } from './content/product-docs.generated';
 import { PRODUCTS } from './content/products';
 
 // Every route is prerendered to static HTML at build time (no server needed).
@@ -25,5 +26,10 @@ export const serverRoutes: ServerRoute[] = [
     renderMode: RenderMode.Prerender as const,
     getPrerenderParams: async () => PRODUCTS.map((p) => ({ slug: p.slug })),
   })),
+  {
+    path: 'products/:slug/privacy/ar',
+    renderMode: RenderMode.Prerender,
+    getPrerenderParams: async () => PRODUCT_DOCS.filter((d) => d.lang === 'ar').map((d) => ({ slug: d.product })),
+  },
   { path: '**', renderMode: RenderMode.Prerender },
 ];
