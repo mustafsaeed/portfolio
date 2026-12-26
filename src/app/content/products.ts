@@ -115,7 +115,9 @@ export const PRODUCTS: Product[] = [
     offer: { amount: '0', currency: 'EUR' },
     priceNote: 'No ads · No account · Every recipe included',
     category: 'LifestyleApplication',
-    status: 'soon',
+    // Version 2.0 is live in the Microsoft Store since 2026-12-26.
+    status: 'available',
+    storeUrl: 'https://apps.microsoft.com/detail/9NBLGGH51F0B',
     storeName: 'Microsoft Store',
     icon: '/assets/products/vegan-handbook/icon.png',
     screenshots: [
