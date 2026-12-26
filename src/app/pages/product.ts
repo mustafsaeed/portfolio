@@ -3,11 +3,12 @@ import { RouterLink } from '@angular/router';
 import { PROFILE } from '../content/profile';
 import { LOCALE, localePath, usePage } from '../i18n/i18n';
 import { SeoService, pageUrl } from '../shared/seo.service';
+import { StoreBadge } from '../shared/store-badge';
 import { NotFoundPage } from './not-found';
 
 @Component({
   selector: 'app-product',
-  imports: [RouterLink, NotFoundPage],
+  imports: [RouterLink, NotFoundPage, StoreBadge],
   template: `
     @if (product(); as p) {
       <a [routerLink]="link('/products')" class="back">{{ t.products.back }}</a>
@@ -20,7 +21,7 @@ import { NotFoundPage } from './not-found';
           <p class="product-price"><strong>{{ p.price }}</strong> <span>{{ p.priceNote }}</span></p>
           <div class="actions">
             @if (p.status === 'available' && p.storeUrl) {
-              <a class="btn primary" [href]="p.storeUrl" target="_blank" rel="noopener">{{ t.products.getIt }} {{ p.storeName }} ↗</a>
+              <app-store-badge [url]="p.storeUrl" />
             } @else {
               <span class="availability"><span class="dot soon" aria-hidden="true"></span>{{ t.products.onStore }} {{ p.storeName }}</span>
             }

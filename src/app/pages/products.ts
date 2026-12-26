@@ -2,10 +2,11 @@ import { Component, inject } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { usePage } from '../i18n/i18n';
 import { SeoService } from '../shared/seo.service';
+import { StoreBadge } from '../shared/store-badge';
 
 @Component({
   selector: 'app-products',
-  imports: [RouterLink],
+  imports: [RouterLink, StoreBadge],
   template: `
     <header class="page-hero">
       <p class="eyebrow">{{ t.products.eyebrow }}</p>
@@ -35,7 +36,7 @@ import { SeoService } from '../shared/seo.service';
               <dt>{{ p.storeName }}</dt>
               <dd>
                 @if (p.status === 'available' && p.storeUrl) {
-                  <a [href]="p.storeUrl" target="_blank" rel="noopener">{{ t.products.getIt }} {{ p.storeName }} ↗</a>
+                  <app-store-badge [url]="p.storeUrl" [small]="true" />
                 } @else {
                   <span class="status-pill">{{ t.products.soon }}</span>
                 }

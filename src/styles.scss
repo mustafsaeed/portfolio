@@ -340,6 +340,15 @@ ul.plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.5rem; 
 .product-price span { color: var(--muted); }
 .product-hero .actions { align-items: center; }
 .product-hero .availability { margin: 0; }
+// Official Microsoft Store badge: the white one on the dark theme, the black one on the light theme.
+.store-badge { display: inline-flex; line-height: 0; border-radius: 6px; }
+.store-badge img { height: 48px; width: auto; }
+.store-badge.small img { height: 40px; }
+.product-facts dd .store-badge { margin-top: 0.3rem; }
+.store-badge:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.store-badge .badge-on-light { display: none; }
+[data-theme='light'] .store-badge .badge-on-dark { display: none; }
+[data-theme='light'] .store-badge .badge-on-light { display: inline; }
 .availability .dot.soon { background: var(--accent); box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent) 22%, transparent); }
 .product-intro { max-width: 68ch; margin-top: 1.5rem; font-size: 1.05rem; }
 .shots { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; }
