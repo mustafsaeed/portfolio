@@ -1,6 +1,6 @@
 ---
 title: Política de privacidad de Timepaid
-updated: 2026-12-23
+updated: 2026-12-30
 ---
 Timepaid es una aplicación de Windows para registrar el tiempo y crear presupuestos y facturas.
 Esta política explica qué ocurre con la información que introduces. En resumen: se queda en tu PC.
@@ -19,12 +19,16 @@ base de datos en tu PC. También guarda en tu PC:
 Nada. La aplicación funciona sin conexión. No tiene cuenta, ni anuncios, ni analíticas, ni
 seguimiento de uso, y no envía tus datos ni a nosotros ni a nadie.
 
-Hay dos cosas en las que interviene otro software, y solo cuando tú lo pides:
+Hay tres cosas en las que interviene otro software, y solo cuando tú lo pides:
 
 - **Enviar una factura o un presupuesto por correo** abre un mensaje nuevo en tu propia aplicación
   de correo. Adjuntas el PDF y lo envías tú; la aplicación no envía nada.
 - **La compra de la aplicación y la prueba gratuita** las gestiona Microsoft Store. Las cubre la
   declaración de privacidad de Microsoft: <https://privacy.microsoft.com/privacystatement>
+- **Valorar la aplicación y escribir una reseña** abre la propia ventana de reseñas de Microsoft
+  Store, y solo cuando eliges «Valorar y escribir reseña». La aplicación no envía nada y solo
+  recuerda en este PC si la has valorado o has pedido que no se te vuelva a preguntar; la misma
+  declaración de privacidad de Microsoft cubre la reseña.
 
 ## Control sobre tus datos
 Puedes exportar todos tus datos a archivos CSV en cualquier momento desde Configuración, también

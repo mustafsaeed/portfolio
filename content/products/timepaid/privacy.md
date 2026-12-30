@@ -1,6 +1,6 @@
 ---
 title: Timepaid privacy policy
-updated: 2026-12-23
+updated: 2026-12-30
 ---
 Timepaid is a Windows app for tracking time and creating estimates and invoices. This policy
 explains what happens to the information you enter. In short: it stays on your PC.
@@ -19,12 +19,15 @@ It also keeps on your PC:
 Nothing. The app works offline. It has no account, no ads, no analytics and no usage tracking,
 and it does not send your data to us or to anyone else.
 
-Two things involve other software, and only when you ask for them:
+Three things involve other software, and only when you ask for them:
 
 - **Sending an invoice or estimate by email** opens a new message in your own email app. You
   attach the PDF and send it yourself; the app itself sends nothing.
 - **Buying the app and the free trial** are handled by the Microsoft Store. Microsoft's privacy
   statement covers that: <https://privacy.microsoft.com/privacystatement>
+- **Rating and reviewing the app** opens the Microsoft Store's own review window, and only when
+  you choose "Rate and review". The app sends nothing itself and only remembers on this PC whether
+  you rated it or asked not to be asked again; the same Microsoft privacy statement covers the review.
 
 ## Your control over your data
 You can export all your data to CSV files at any time from Settings, also after a trial ends.
